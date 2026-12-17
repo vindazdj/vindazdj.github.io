@@ -299,8 +299,14 @@ details{margin-top:var(--s6);max-width:40em}summary{cursor:pointer;font:700 14px
 .abre-m{grid-template-columns:repeat(3,minmax(0,1fr))}.abre-m>div:nth-child(4){display:none}
 /* capa da Intersect: baixa a luz antes do filtro, para rosto e camiseta não estourarem */
 #intersect>.capa .bg{filter:brightness(.6) var(--tom)}
-/* experiência com logo ou peça de cada lugar */
-.exp.com li{grid-template-columns:72px minmax(0,1fr);gap:var(--s1) var(--s4);align-content:start}
-.exp.com img{grid-row:1/4;width:72px;height:72px;object-fit:cover;background:var(--fundo)}.exp.com .lg{object-fit:contain;padding:var(--s2)}.exp.com .tm{filter:var(--tom);object-position:50% 45%}
-.exp.com p{grid-column:2}
-@media(min-width:1056px){.exp.com li{grid-template-columns:72px 4fr 5fr}.exp.com img{grid-row:1/3}.exp.com p{grid-column:2/-1}}
+/* experiência: duas casas em destaque, o resto discreto */
+.exp-g{display:grid;gap:var(--s7) var(--gut)}
+.exp-t figure{display:grid;place-items:center;aspect-ratio:16/9;padding:var(--s6);background:var(--fundo);margin-bottom:var(--s4)}
+.exp-t img{width:74%;max-height:100%;height:auto;object-fit:contain}.exp-t img[src$=svg]{width:min(52%,240px)}
+.exp-t b{display:block;font-size:clamp(22px,2.2vw,32px);line-height:1.2}.exp-t i{display:block;margin-top:var(--s1);font:400 14px/1.5 var(--mono)}.exp-t p{margin-top:var(--s3);max-width:34em}
+.exp-m{display:grid;gap:var(--s2) var(--gut);font-size:14px;line-height:1.5}.exp-m b{font-weight:600;margin-right:var(--s2)}
+.prof>*+*{margin-top:var(--head)}.prof-l{list-style:none;margin-bottom:0;padding:0;display:grid;gap:var(--s6) var(--gut)}.prof-l li{border-top:1px solid;padding-top:var(--s4)}.prof-l b{font-size:20px;line-height:1.3}.prof-l p{margin-top:var(--s2)}
+.g3a{grid-template-columns:1fr 1fr}.g3a>:last-child{grid-column:1/-1}
+@media(min-width:672px){.exp-g{grid-template-columns:1fr 1fr}.exp-m{grid-column:1/-1;grid-template-columns:1fr 1fr}.prof-l{grid-template-columns:1fr 1fr}.g3a{grid-template-columns:repeat(3,1fr)}.g3a>:last-child{grid-column:auto}}
+@media(min-width:1056px){.prof-l{grid-template-columns:repeat(4,1fr)}}
+#oficio{scroll-margin-top:-24px}
