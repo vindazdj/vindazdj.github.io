@@ -4,18 +4,27 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const embed=(()=>{try{return self!==top}catch{return true}})();
 
-// Remixes em ordem alfabética. Plays lidos no SoundCloud em 17/12/2026.
+// Remixes na ordem escolhida pelo VINDAZ (não é alfabética)
 const SC='https://soundcloud.com/intersect166/';
 const R=[
- ['1, 2 Step','Ciara','step','ciara-1-2-step-intersect-remix',1395],
- ['Circus','Britney Spears','circus','britney-spears-circus',438],
- ['Dracula','Tame Impala','dracula','tame-impala-dracula-intersect',2311],
- ['Elektro','Outwork','elektro','elektro-vindaz-intersect-remix',245],
- ['Keep Their Heads Ringin','Dr. Dre','ringin','dr-dre-keep-your-heads-ringing',173]];
+ ['Dracula','Tame Impala','dracula','tame-impala-dracula-intersect'],
+ ['Circus','Britney Spears','circus','britney-spears-circus'],
+ ['1, 2 Step','Ciara','step','ciara-1-2-step-intersect-remix'],
+ ['Elektro','Outwork','elektro','elektro-vindaz-intersect-remix'],
+ ['Keep Their Heads Ringin','Dr. Dre','ringin','dr-dre-keep-your-heads-ringing']];
 $('[data-remixes]').innerHTML=R.map(([t,a,i,u])=>`<a href="${SC+u}"><img loading="lazy" src="img/dk-${i}.jpg" alt="Disco de ${t}"><b>${t}</b><span>${a}</span></a>`).join('');
 $('[data-free]').innerHTML=R.map(([t,a,i,u])=>`<div class="tr o"><img loading="lazy" src="img/dk-${i}.jpg" alt=""><div><b>${t}</b><span>${a}, Intersect Remix</span></div><a class="btn" href="${SC+u}">Baixar no SoundCloud</a></div>`).join('');
-const max=Math.max(...R.map(r=>r[4]));
-$('[data-bars]').innerHTML=R.map(([t,a,i,u,n])=>`<a href="${SC+u}"><img loading="lazy" src="img/dk-${i}.jpg" alt=""><span>${t}, ${a}<em>${n.toLocaleString('pt-BR')}</em></span><i style="width:${n/max*100}%"></i></a>`).join('');
+// Player: um aberto por vez. O som vem do SoundCloud; dentro do visualizador do Claude (embed) ficam só os links
+const pl=$('[data-player]');
+pl.innerHTML=R.map(([t,a,i,u],k)=>`<li><button data-k="${k}" aria-label="Ouvir ${t}" aria-expanded="false"><img loading="lazy" src="img/dk-${i}.jpg" alt=""><i aria-hidden="true"></i></button><div><b>${t}</b><span>${a}</span></div><a href="${SC+u}">SoundCloud</a></li>`).join('');
+const quadro=document.createElement('iframe');quadro.allow='autoplay; encrypted-media';quadro.loading='lazy';
+const toca=(k,auto)=>{const li=pl.children[k],on=li.classList.contains('on');
+ [...pl.children].forEach(x=>{x.classList.remove('on');$('button',x).setAttribute('aria-expanded','false')});
+ if(on){quadro.src='about:blank';quadro.hidden=true;return}
+ quadro.hidden=false;quadro.title=R[k][0]+' no SoundCloud';
+ quadro.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(SC+R[k][3])+`&color=%235d7482&auto_play=${auto}&hide_related=true&show_comments=false&show_playcount=false&show_user=false&show_reposts=false&show_artwork=false&show_teaser=false&buying=false&sharing=false&download=false`;
+ if(auto)$$('video').forEach(o=>o.muted||mute(o));li.append(quadro);li.classList.add('on');$('button',li).setAttribute('aria-expanded','true')};
+if(embed)pl.classList.add('off');else{pl.onclick=e=>{const b=e.target.closest('button');if(b)toca(+b.dataset.k,true)};toca(0,false)}
 
 // Promos: a lista vem de promos/promos.js, gerado pelo "Atualizar promos.command"
 const P=self.PROMOS||[];
