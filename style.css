@@ -297,3 +297,5 @@ details{margin-top:var(--s6);max-width:40em}summary{cursor:pointer;font:700 14px
 }
 @media(prefers-reduced-motion:reduce){.abre-m>div{animation:none}}
 .abre-m{grid-template-columns:repeat(3,minmax(0,1fr))}.abre-m>div:nth-child(4){display:none}
+/* capa da Intersect: baixa a luz antes do filtro, para rosto e camiseta não estourarem */
+#intersect>.capa .bg{filter:brightness(.6) var(--tom)}
