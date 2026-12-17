@@ -65,17 +65,12 @@ $$('[data-ate]').forEach(g=>{if(Date.now()>new Date(g.dataset.ate))g.remove()});
 // Prévia no índice do portfólio
 const ip=$('.idx-p');$$('.idx a').forEach(a=>{a.onmouseenter=()=>{if(a.dataset.i)ip.src=a.dataset.i;ip.hidden=!a.dataset.i}});$('.idx').onmouseleave=()=>ip.hidden=true;
 
-// Retrato cresce com a rolagem
-const say=$('.say'),sf=$('.say-f img');
-const grow=()=>{if(calm||say.closest('[hidden]'))return;const r=say.getBoundingClientRect(),k=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));sf.style.setProperty('--s',1+k*.55)};
-addEventListener('scroll',()=>requestAnimationFrame(grow),{passive:true});
-
 // Páginas por hash
 const views=$$('.view');let cur='hub';
 const titles={hub:'VINDAZ',promos:'Promos, VINDAZ',portfolio:'Portfólio, João Victor','press-kit':'Press kit, VINDAZ',intersect:'Press kit, Intersect'};
 const go=first=>{const id=location.hash.slice(1)||'hub',el=document.getElementById(id)||$('#hub'),v=el.closest('.view')||$('#hub');
  const sw=v.id!==cur;if(sw)$$('video').forEach(o=>{if(!o.muted)mute(o)});views.forEach(x=>x.hidden=x!==v);cur=v.id;document.title=titles[cur];
- if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView();grow()};
+ if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView()};
 history.scrollRestoration='manual';
 addEventListener('hashchange',go);go(true);
 }
