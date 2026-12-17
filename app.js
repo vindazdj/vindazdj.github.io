@@ -1,0 +1,81 @@
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const embed=(()=>{try{return self!==top}catch{return true}})();
+
+// Remixes em ordem alfabética. Plays lidos no SoundCloud em 17/12/2026.
+const SC='https://soundcloud.com/intersect166/';
+const R=[
+ ['1, 2 Step','Ciara','step','ciara-1-2-step-intersect-remix',1395],
+ ['Circus','Britney Spears','circus','britney-spears-circus',438],
+ ['Dracula','Tame Impala','dracula','tame-impala-dracula-intersect',2311],
+ ['Elektro','Outwork','elektro','elektro-vindaz-intersect-remix',245],
+ ['Keep Their Heads Ringin','Dr. Dre','ringin','dr-dre-keep-your-heads-ringing',173]];
+$('[data-remixes]').innerHTML=R.map(([t,a,i,u])=>`<a href="${SC+u}"><img loading="lazy" src="img/dk-${i}.jpg" alt="Disco de ${t}"><b>${t}</b><span>${a}</span></a>`).join('');
+$('[data-free]').innerHTML=R.map(([t,a,i,u])=>`<div class="tr o"><img loading="lazy" src="img/dk-${i}.jpg" alt=""><div><b>${t}</b><span>${a}, Intersect Remix</span></div><a class="btn" href="${SC+u}">Baixar no SoundCloud</a></div>`).join('');
+const max=Math.max(...R.map(r=>r[4]));
+$('[data-bars]').innerHTML=R.map(([t,a,i,u,n])=>`<a href="${SC+u}"><img loading="lazy" src="img/dk-${i}.jpg" alt=""><span>${t}, ${a}<em>${n.toLocaleString('pt-BR')}</em></span><i style="width:${n/max*100}%"></i></a>`).join('');
+
+// Promos: a lista vem de promos/promos.js, gerado pelo "Atualizar promos.command"
+const P=self.PROMOS||[];
+$('[data-promos]').innerHTML=P.length?P.map(p=>`<div class="tr"><img loading="lazy" src="${esc(p.capa||'img/int-av.jpg')}" alt=""><div><b>${esc(p.titulo)}</b><span>${esc([p.artista,p.bpm&&p.bpm+' BPM',p.tom,p.duracao,p.formato,p.tamanho].filter(Boolean).join(', '))}</span></div><a class="btn dl" href="${esc(p.arquivo)}" download>Baixar</a>${p.previa?`<audio controls preload="none" src="${esc(p.previa)}"></audio>`:''}</div>`).join('')
+ :'';
+
+// Sábados: uma coluna por noite
+const S=[['10.10',24,3],['17.10',21,3],['24.10',18,3],['31.10',15,3],['14.11',12,3],['21.11',9,3],['28.11',7,2],['05.12',4,3],['19.12',1,3]];
+$('[data-wall]').innerHTML=S.map(([d,a,n])=>`<div><b>${d}</b>${Array.from({length:n},(_,k)=>`<img data-z width="640" height="800" loading="lazy" src="img/sab${String(a+k).padStart(2,'0')}.jpg" alt="Flyer do sábado ${d}, atração ${k+1}">`).join('')}</div>`).join('');
+
+// Vídeos: tocam mudos quando aparecem; um som por vez
+const mute=v=>{v.muted=true;const b=v.parentNode.querySelector('button');if(b&&v.parentNode.hasAttribute('som')){b.textContent='Ouvir';b.setAttribute('aria-pressed','false')}};
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!calm)v.play().catch(()=>{})}else{v.pause();if(!v.muted)mute(v)}}),{threshold:.2});
+customElements.define('x-v',class extends HTMLElement{connectedCallback(){
+ if(this.firstChild)return;const n=this.getAttribute('n'),t=this.getAttribute('t'),som=this.hasAttribute('som');
+ this.style.aspectRatio=this.getAttribute('r');
+ this.innerHTML=`<video muted loop playsinline preload="none" poster="vid/${n}.jpg" data-src="vid/${n}.mp4" aria-label="${esc(t||(this.closest('#intersect')?'Johnny B e VINDAZ tocando':'VINDAZ tocando'))}"></video>${t?`<span class="cap">${esc(t)}</span>`:''}${som||calm?`<button aria-pressed="false">${som?'Ouvir':'Tocar'}</button>`:''}`;
+ const v=$('video',this),b=$('button',this);v.muted=true;seen.observe(v);
+ if(b)b.onclick=()=>{if(!som){v.paused?v.play():v.pause();return}
+  if(v.muted){$$('video').forEach(o=>o!==v&&!o.muted&&mute(o));v.muted=false;v.play().catch(()=>{});b.textContent='Tirar som';b.setAttribute('aria-pressed','true')}else mute(v)}
+}});
+// Vídeos de fundo: versão deitada ou em pé, tocam só quando aparecem
+$$('video.bg[data-v]').forEach(v=>{v.muted=true;v.dataset.src=`vid/${v.dataset.v}${innerWidth>innerHeight?'w':''}.mp4`;seen.observe(v)});
+if(calm)$('#hub .bg').pause();
+
+// Ficha técnica nas capas. Lente só nas capas largas (nas caixas-porta ela cortava na borda); segue o mouse e volta ao lugar quando ele sai
+$$('.capa').forEach(c=>{const h=document.createElement('div');h.className='hud';h.setAttribute('aria-hidden','true');
+ h.innerHTML=(c.matches('.porta')?'':'<div class="meio"></div><div class="lente"><i></i></div>')+'<p>VINDAZ / Intersect<br>Ribeirão Preto, BR</p><p>21.18° S 47.81° W<br>2026</p>';$('.bg,.foto',c).after(h);
+ const l=$('.lente',h);if(l&&!calm&&matchMedia('(hover:hover)').matches){
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();l.style.left=e.clientX-r.left+'px';l.style.top=e.clientY-r.top+'px'});
+  c.addEventListener('pointerleave',()=>l.style.left=l.style.top='')}});
+
+// Ampliar imagens
+const Z=$('#zoom');
+$$('img[data-z]').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');if(!i.hasAttribute('loading'))i.loading='lazy'});
+const open=i=>{const z=$('img',Z);z.src=i.src;z.alt=i.alt;Z.showModal()};
+addEventListener('click',e=>{if(e.target.matches?.('img[data-z]'))open(e.target);else if(Z.contains(e.target))Z.close()});
+addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('img[data-z]')){e.preventDefault();open(e.target)}});
+
+// Copiar bio
+$$('[data-copy]').forEach(b=>b.onclick=async()=>{const t=b.textContent;try{await navigator.clipboard.writeText($('#'+b.dataset.copy).innerText);b.textContent='Copiado'}catch{getSelection().selectAllChildren($('#'+b.dataset.copy));b.textContent='Texto selecionado'}setTimeout(()=>b.textContent=t,1800)});
+if(embed)$$('.dl').forEach(d=>d.classList.add('off'));
+
+// Data some depois da festa
+$$('[data-ate]').forEach(g=>{if(Date.now()>new Date(g.dataset.ate))g.remove()});
+
+// Prévia no índice do portfólio
+const ip=$('.idx-p');$$('.idx a').forEach(a=>{a.onmouseenter=()=>{ip.src=a.dataset.i;ip.hidden=false}});$('.idx').onmouseleave=()=>ip.hidden=true;
+
+// Retrato cresce com a rolagem
+const say=$('.say'),sf=$('.say-f img');
+const grow=()=>{if(calm||say.closest('[hidden]'))return;const r=say.getBoundingClientRect(),k=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));sf.style.setProperty('--s',1+k*.55)};
+addEventListener('scroll',()=>requestAnimationFrame(grow),{passive:true});
+
+// Páginas por hash
+const views=$$('.view');let cur='hub';
+const titles={hub:'VINDAZ',promos:'Promos, VINDAZ',portfolio:'Portfólio, João Victor','press-kit':'Press kit, VINDAZ',intersect:'Press kit, Intersect'};
+const go=first=>{const id=location.hash.slice(1)||'hub',el=document.getElementById(id)||$('#hub'),v=el.closest('.view')||$('#hub');
+ const sw=v.id!==cur;if(sw)$$('video').forEach(o=>{if(!o.muted)mute(o)});views.forEach(x=>x.hidden=x!==v);cur=v.id;document.title=titles[cur];
+ if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView();grow()};
+history.scrollRestoration='manual';
+addEventListener('hashchange',go);go(true);
+}
