@@ -63,7 +63,7 @@ if(embed)$$('.dl').forEach(d=>d.classList.add('off'));
 $$('[data-ate]').forEach(g=>{if(Date.now()>new Date(g.dataset.ate))g.remove()});
 
 // Prévia no índice do portfólio
-const ip=$('.idx-p');$$('.idx a').forEach(a=>{a.onmouseenter=()=>{ip.src=a.dataset.i;ip.hidden=false}});$('.idx').onmouseleave=()=>ip.hidden=true;
+const ip=$('.idx-p');$$('.idx a').forEach(a=>{a.onmouseenter=()=>{if(a.dataset.i)ip.src=a.dataset.i;ip.hidden=!a.dataset.i}});$('.idx').onmouseleave=()=>ip.hidden=true;
 
 // Retrato cresce com a rolagem
 const say=$('.say'),sf=$('.say-f img');
