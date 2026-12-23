@@ -39,18 +39,26 @@ $('[data-wall]').innerHTML=S.map(([d,a,n])=>`<div><b>${d}</b>${Array.from({lengt
 
 // Vídeos: tocam mudos quando aparecem; um som por vez
 const mute=v=>{v.muted=true;const b=v.parentNode.querySelector('button');if(b&&v.parentNode.hasAttribute('som')){b.textContent='Ouvir';b.setAttribute('aria-pressed','false')}};
-const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!calm)v.play().catch(()=>{})}else{v.pause();if(!v.muted)mute(v)}}),{threshold:.2});
+// Se o celular recusa o play automático (Modo Pouca Energia), entra um loop leve em imagem, vid/m/, feito por ferramentas/loops-celular.sh
+const vis=new Set(),tira=v=>{v.mv?.remove();v.mv=null};
+const roda=v=>{if(!v.src)v.src=v.dataset.src;if(v.parado||!v.paused)return;v.play().then(()=>tira(v),e=>{if(e.name!=='NotAllowedError'||v.mv||!vis.has(v))return;
+ const i=v.mv=new Image();i.alt='';i.className=v.className+' mv';if(v.dataset.v)i.dataset.v=v.dataset.v;i.style.objectPosition=getComputedStyle(v).objectPosition;i.onerror=()=>tira(v);i.src=v.dataset.src.replace('vid/','vid/m/').replace('.mp4','.webp');v.after(i)})};
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){vis.add(v);roda(v)}else{vis.delete(v);tira(v);v.pause();if(!v.muted)mute(v)}}),{threshold:.2});
+// Longe da tela o vídeo é descarregado: muitos abertos seguravam a conexão e os próximos não carregavam
+const longe=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!e.isIntersecting&&v.src){v.pause();v.removeAttribute('src');v.load()}}),{rootMargin:'60% 0px'});
+// Um toque na tela ou a volta para a aba libera o vídeo de verdade
+['touchend','click','pageshow'].forEach(n=>addEventListener(n,()=>vis.forEach(roda),{passive:true}));
+document.addEventListener('visibilitychange',()=>document.hidden||vis.forEach(roda));
 customElements.define('x-v',class extends HTMLElement{connectedCallback(){
  if(this.firstChild)return;const n=this.getAttribute('n'),t=this.getAttribute('t'),som=this.hasAttribute('som');
  this.style.aspectRatio=this.getAttribute('r');
- this.innerHTML=`<video muted loop playsinline preload="none" poster="vid/${n}.jpg" data-src="vid/${n}.mp4" aria-label="${esc(t||$('b',this.closest('figure')||document.createElement('i'))?.textContent||(this.closest('#intersect')?'Johnny B e VINDAZ tocando':'VINDAZ tocando'))}"></video>${t?`<span class="cap">${esc(t)}</span>`:''}${som||calm?`<button aria-pressed="false">${som?'Ouvir':'Tocar'}</button>`:''}`;
- const v=$('video',this),b=$('button',this);v.muted=true;seen.observe(v);
- if(b)b.onclick=()=>{if(!som){v.paused?v.play():v.pause();return}
-  if(v.muted){$$('video').forEach(o=>o!==v&&!o.muted&&mute(o));v.muted=false;v.play().catch(()=>{});b.textContent='Tirar som';b.setAttribute('aria-pressed','true')}else mute(v)}
+ this.innerHTML=`<video muted loop playsinline preload="none" poster="vid/${n}.jpg" data-src="vid/${n}.mp4" aria-label="${esc(t||$('b',this.closest('figure')||document.createElement('i'))?.textContent||(this.closest('#intersect')?'Johnny B e VINDAZ tocando':'VINDAZ tocando'))}"></video>${t?`<span class="cap">${esc(t)}</span>`:''}${som||calm?`<button aria-pressed="false">${som?'Ouvir':'Pausar'}</button>`:''}`;
+ const v=$('video',this),b=$('button',this);v.muted=true;seen.observe(v);longe.observe(v);
+ if(b)b.onclick=()=>{if(!som){v.parado=!v.parado;b.textContent=v.parado?'Tocar':'Pausar';if(v.parado){v.pause();tira(v)}else roda(v);return}
+  if(v.muted){$$('video').forEach(o=>o!==v&&!o.muted&&mute(o));v.muted=false;v.play().then(()=>tira(v),()=>{});b.textContent='Tirar som';b.setAttribute('aria-pressed','true')}else mute(v)}
 }});
 // Vídeos de fundo: versão deitada ou em pé, tocam só quando aparecem
-$$('video.bg[data-v]').forEach(v=>{v.muted=true;v.dataset.src=`vid/${v.dataset.v}${innerWidth>innerHeight?'w':''}.mp4`;seen.observe(v)});
-if(calm)$('#dj .bg').pause();
+$$('video.bg[data-v]').forEach(v=>{v.muted=true;v.dataset.src=`vid/${v.dataset.v}${innerWidth>innerHeight?'w':''}.mp4`;seen.observe(v);longe.observe(v)});
 
 // Ficha técnica nas capas. Lente só nas capas largas (nas caixas-porta ela cortava na borda); segue o mouse e volta ao lugar quando ele sai
 $$('.capa').forEach(c=>{const h=document.createElement('div');h.className='hud';h.setAttribute('aria-hidden','true');
@@ -89,7 +97,7 @@ fo.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData
 
 // Páginas por hash
 const views=$$('.view');let cur='hub';
-const titles={hub:'VINDAZ, diretor criativo e motion designer',curriculo:'Currículo, João Victor',dj:'Música, VINDAZ',promos:'Promos, VINDAZ',portfolio:'Design, VINDAZ','press-kit':'Press kit, VINDAZ',intersect:'Intersect, label de VINDAZ e Johnny B'};
+const titles={hub:'VINDAZ, diretor criativo e motion designer',curriculo:'Currículo, João Victor',dj:'DJ, VINDAZ',promos:'Promos, VINDAZ',portfolio:'Design, VINDAZ','press-kit':'Press kit, VINDAZ',intersect:'Intersect, label de VINDAZ e Johnny B'};
 const go=first=>{const id=location.hash.slice(1)||'hub',el=document.getElementById(id)||$('#hub'),v=el.closest('.view')||$('#hub');
  const sw=v.id!==cur;if(sw)$$('video').forEach(o=>{if(!o.muted)mute(o)});views.forEach(x=>x.hidden=x!==v);cur=v.id;document.title=titles[cur];
  if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView()};
