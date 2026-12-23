@@ -96,11 +96,14 @@ fo.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData
  b.disabled=false};
 
 // Páginas por hash
-const views=$$('.view');let cur='hub';
-const titles={hub:'VINDAZ | João Victor',design:'João Victor, diretor criativo e motion designer',curriculo:'Currículo, João Victor',dj:'DJ, VINDAZ',promos:'Promos, VINDAZ',portfolio:'Trabalhos, João Victor','press-kit':'Press kit, VINDAZ',intersect:'Intersect, label de VINDAZ e Johnny B'};
-const go=first=>{const id=location.hash.slice(1)||'hub',el=document.getElementById(id)||$('#hub'),v=el.closest('.view')||$('#hub');
+const views=$$('.view');let cur='inicio',clique=false;const pos={};
+// Ao voltar de um trabalho, a página abre onde a pessoa estava
+addEventListener('click',e=>{if(e.target.closest?.('a[href^="#"]')){pos[cur]=scrollY;clique=true;setTimeout(()=>clique=false,300)}},true);
+
+const titles={inicio:'VINDAZ | João Victor',curriculo:'Currículo, João Victor',promos:'Promos, VINDAZ',portfolio:'Trabalhos, João Victor','press-kit':'Press kit, VINDAZ',intersect:'Intersect, label de VINDAZ e Johnny B'};
+const go=first=>{const id=location.hash.slice(1)||'inicio',el=document.getElementById(id)||$('#inicio'),v=el.closest('.view')||$('#inicio');
  const sw=v.id!==cur;if(sw)$$('video').forEach(o=>{if(!o.muted)mute(o)});views.forEach(x=>x.hidden=x!==v);cur=v.id;document.title=titles[cur];
- if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView()};
+ if(sw&&!clique&&pos[v.id]!=null)scrollTo({top:pos[v.id],behavior:'instant'});else if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView()};
 history.scrollRestoration='manual';
 addEventListener('hashchange',go);go(true);
 }
