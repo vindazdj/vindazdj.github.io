@@ -423,6 +423,6 @@ x-v .mv{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;objec
 .lados b{font-size:clamp(28px,4.4vw,88px);line-height:1;margin-left:-.04em}
 .lados span{margin-top:var(--s4);font-size:clamp(16px,1.5vw,22px);line-height:1.35}
 .lados .btn{margin-top:var(--s5);font-style:normal;background:var(--branco);border-color:var(--branco);color:var(--fundo)}.lados>a:hover .btn{background:var(--acento);border-color:var(--acento)}
-@media(max-width:671px){.lados{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.lados>a+a{border-left:0;border-top:1px solid color-mix(in srgb,var(--meio) 60%,transparent)}.lados b{font-size:9.4vw}.lados span{margin-top:var(--s2)}.lados .btn{margin-top:var(--s4)}}
+@media(max-width:671px),(orientation:portrait){.lados{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.lados>a+a{border-left:0;border-top:1px solid color-mix(in srgb,var(--meio) 60%,transparent)}.lados b{font-size:9.4vw}.lados span{margin-top:var(--s2)}.lados .btn{margin-top:var(--s4)}}
 @media(prefers-reduced-motion:reduce){.lados .foto{transition:none}}
 @media(min-width:672px){.kits{grid-template-columns:repeat(3,1fr)}.kits .capa .h1{font-size:3vw}}
