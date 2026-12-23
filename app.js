@@ -77,7 +77,7 @@ $$('[data-ate]').forEach(g=>{if(Date.now()>new Date(g.dataset.ate))g.remove()});
 const ip=$('.idx-p');$$('.idx a').forEach(a=>{a.onmouseenter=()=>{if(a.dataset.i)ip.src=a.dataset.i;ip.hidden=!a.dataset.i}});$('.idx').onmouseleave=()=>ip.hidden=true;
 
 // Pedido de orçamento: vai para a planilha dele (ferramentas/orcamentos.gs). Sem endereço configurado, abre o e-mail já preenchido
-const ORC='';
+const ORC='https://script.google.com/macros/s/AKfycbx5h2ZUGK7xZ31CecdyCqGRlTXpvTUBXc2QxFL6dW8dZ1WHwtk3H8faBBY7NFcMt0-yuQ/exec';
 const fo=$('#orcamento'),fs=$('.orc-s');
 fo.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(fo)),b=$('button',fo);if(d.site)return;
  const mail=()=>{location.href='mailto:vindaz.dj@gmail.com?subject='+encodeURIComponent('Orçamento: '+d.servico)+'&body='+encodeURIComponent(`Nome: ${d.nome}\nContato: ${d.contato}\nServiço: ${d.servico}\nPrazo: ${d.prazo}\n\n${d.mensagem}`)};
