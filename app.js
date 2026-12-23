@@ -97,7 +97,7 @@ fo.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData
 
 // Páginas por hash
 const views=$$('.view');let cur='hub';
-const titles={hub:'VINDAZ, diretor criativo e motion designer',curriculo:'Currículo, João Victor',dj:'DJ, VINDAZ',promos:'Promos, VINDAZ',portfolio:'Design, VINDAZ','press-kit':'Press kit, VINDAZ',intersect:'Intersect, label de VINDAZ e Johnny B'};
+const titles={hub:'VINDAZ | João Victor',design:'João Victor, diretor criativo e motion designer',curriculo:'Currículo, João Victor',dj:'DJ, VINDAZ',promos:'Promos, VINDAZ',portfolio:'Trabalhos, João Victor','press-kit':'Press kit, VINDAZ',intersect:'Intersect, label de VINDAZ e Johnny B'};
 const go=first=>{const id=location.hash.slice(1)||'hub',el=document.getElementById(id)||$('#hub'),v=el.closest('.view')||$('#hub');
  const sw=v.id!==cur;if(sw)$$('video').forEach(o=>{if(!o.muted)mute(o)});views.forEach(x=>x.hidden=x!==v);cur=v.id;document.title=titles[cur];
  if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView()};
