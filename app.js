@@ -48,7 +48,7 @@ customElements.define('x-v',class extends HTMLElement{connectedCallback(){
 }});
 // Vídeos de fundo: versão deitada ou em pé, tocam só quando aparecem
 $$('video.bg[data-v]').forEach(v=>{v.muted=true;v.dataset.src=`vid/${v.dataset.v}${innerWidth>innerHeight?'w':''}.mp4`;seen.observe(v)});
-if(calm)$('#hub .bg').pause();
+if(calm)$('#dj .bg').pause();
 
 // Ficha técnica nas capas. Lente só nas capas largas (nas caixas-porta ela cortava na borda); segue o mouse e volta ao lugar quando ele sai
 $$('.capa').forEach(c=>{const h=document.createElement('div');h.className='hud';h.setAttribute('aria-hidden','true');
@@ -74,9 +74,20 @@ $$('[data-ate]').forEach(g=>{if(Date.now()>new Date(g.dataset.ate))g.remove()});
 // Prévia no índice do portfólio
 const ip=$('.idx-p');$$('.idx a').forEach(a=>{a.onmouseenter=()=>{if(a.dataset.i)ip.src=a.dataset.i;ip.hidden=!a.dataset.i}});$('.idx').onmouseleave=()=>ip.hidden=true;
 
+// Pedido de orçamento: vai para a planilha dele (ferramentas/orcamentos.gs). Sem endereço configurado, abre o e-mail já preenchido
+const ORC='';
+const fo=$('#orcamento'),fs=$('.orc-s');
+fo.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(fo)),b=$('button',fo);if(d.site)return;
+ const mail=()=>{location.href='mailto:vindaz.dj@gmail.com?subject='+encodeURIComponent('Orçamento: '+d.servico)+'&body='+encodeURIComponent(`Nome: ${d.nome}\nContato: ${d.contato}\nServiço: ${d.servico}\nPrazo: ${d.prazo}\n\n${d.mensagem}`)};
+ if(!ORC){mail();fs.textContent='Abri o seu e-mail com o pedido pronto. É só enviar.';return}
+ b.disabled=true;fs.textContent='Enviando…';
+ try{const r=await(await fetch(ORC,{method:'POST',body:new URLSearchParams(d)})).json();if(!r.ok)throw 0;fo.reset();fs.textContent='Recebi seu pedido. Respondo pelo contato que você deixou.'}
+ catch{fs.textContent='Não consegui enviar por aqui. Abri o seu e-mail com o pedido pronto.';mail()}
+ b.disabled=false};
+
 // Páginas por hash
 const views=$$('.view');let cur='hub';
-const titles={hub:'VINDAZ',promos:'Promos, VINDAZ',portfolio:'Portfólio, João Victor','press-kit':'Press kit, VINDAZ',intersect:'Press kit, Intersect'};
+const titles={hub:'VINDAZ, diretor criativo e motion designer',curriculo:'Currículo, João Victor',dj:'Música, VINDAZ',promos:'Promos, VINDAZ',portfolio:'Design, VINDAZ','press-kit':'Press kit, VINDAZ',intersect:'Press kit, Intersect'};
 const go=first=>{const id=location.hash.slice(1)||'hub',el=document.getElementById(id)||$('#hub'),v=el.closest('.view')||$('#hub');
  const sw=v.id!==cur;if(sw)$$('video').forEach(o=>{if(!o.muted)mute(o)});views.forEach(x=>x.hidden=x!==v);cur=v.id;document.title=titles[cur];
  if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView()};
