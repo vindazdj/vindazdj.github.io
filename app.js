@@ -7,15 +7,16 @@ const embed=(()=>{try{return self!==top}catch{return true}})();
 // Remixes na ordem escolhida pelo VINDAZ (não é alfabética)
 const SC='https://soundcloud.com/intersect166/';
 const R=[
- ['Dracula','Tame Impala','dracula','tame-impala-dracula-intersect'],
- ['Circus','Britney Spears','circus','britney-spears-circus'],
- ['1, 2 Step','Ciara','step','ciara-1-2-step-intersect-remix'],
- ['Elektro','Outwork','elektro','elektro-vindaz-intersect-remix'],
- ['Keep Their Heads Ringin','Dr. Dre','ringin','dr-dre-keep-your-heads-ringing']];
+ ['Band d’Glock','VINDAZ Remix, 130 BPM','glock','band-dglock-free-download'],
+ ['Dracula','Tame Impala, 130 BPM','dracula','tame-impala-dracula-intersect'],
+ ['Circus','Britney Spears, 130 BPM','circus','britney-spears-circus'],
+ ['1, 2 Step','Ciara, 130 BPM','step','ciara-1-2-step-intersect-remix'],
+ ['Elektro','Outwork, 124 BPM','elektro','elektro-vindaz-intersect-remix'],
+ ['Keep Their Heads Ringin','Dr. Dre, 126 BPM','ringin','dr-dre-keep-your-heads-ringing']];
 $('[data-remixes]').innerHTML=R.map(([t,a,i,u])=>`<a href="${SC+u}"><img loading="lazy" src="img/dk-${i}.jpg" alt="Disco de ${t}"><b>${t}</b><span>${a}</span></a>`).join('');
-$('[data-free]').innerHTML=R.map(([t,a,i,u])=>`<div class="tr o"><img loading="lazy" src="img/dk-${i}.jpg" alt=""><div><b>${t}</b><span>${a}, Intersect Remix</span></div><a class="btn" href="${SC+u}">Baixar no SoundCloud</a></div>`).join('');
+$('[data-free]').innerHTML=R.map(([t,a,i,u])=>`<div class="tr o"><img loading="lazy" src="img/dk-${i}.jpg" alt=""><div><b>${t}</b><span>${a}</span></div><a class="btn" href="${SC+u}">Baixar no SoundCloud</a></div>`).join('');
 // Player: um aberto por vez. O som vem do SoundCloud; dentro do visualizador do Claude (embed) ficam só os links
-const pl=$('[data-player]');
+$$('[data-player]').forEach(pl=>{
 pl.innerHTML=R.map(([t,a,i,u],k)=>`<li><button data-k="${k}" aria-label="Ouvir ${t}" aria-expanded="false"><img loading="lazy" src="img/dk-${i}.jpg" alt=""><i aria-hidden="true"></i></button><div><b>${t}</b><span>${a}</span></div><a href="${SC+u}">SoundCloud</a></li>`).join('');
 const quadro=document.createElement('iframe');quadro.allow='autoplay; encrypted-media';quadro.loading='lazy';
 const toca=(k,auto)=>{const li=pl.children[k],on=li.classList.contains('on');
@@ -24,12 +25,13 @@ const toca=(k,auto)=>{const li=pl.children[k],on=li.classList.contains('on');
  quadro.hidden=false;quadro.title=R[k][0]+' no SoundCloud';
  quadro.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(SC+R[k][3])+`&color=%235d7482&auto_play=${auto}&hide_related=true&show_comments=false&show_playcount=false&show_user=false&show_reposts=false&show_artwork=false&show_teaser=false&buying=false&sharing=false&download=false`;
  if(auto)$$('video').forEach(o=>o.muted||mute(o));li.append(quadro);li.classList.add('on');$('button',li).setAttribute('aria-expanded','true')};
-if(embed)pl.classList.add('off');else{pl.onclick=e=>{const b=e.target.closest('button');if(b)toca(+b.dataset.k,true)};toca(0,false)}
+if(embed)pl.classList.add('off');else{pl.onclick=e=>{const b=e.target.closest('button');if(b)toca(+b.dataset.k,true)};toca(0,false)}});
 
 // Promos: a lista vem de promos/promos.js, gerado pelo "Atualizar promos.command"
 const P=self.PROMOS||[];
-$('[data-promos]').innerHTML=P.length?P.map(p=>`<div class="tr"><img loading="lazy" src="${esc(p.capa||'img/int-av.jpg')}" alt=""><div><b>${esc(p.titulo)}</b><span>${esc([p.artista,p.bpm&&p.bpm+' BPM',p.tom,p.duracao,p.formato,p.tamanho].filter(Boolean).join(', '))}</span></div><a class="btn dl" href="${esc(p.arquivo)}" download>Baixar</a>${p.previa?`<audio controls preload="none" src="${esc(p.previa)}"></audio>`:''}</div>`).join('')
+const PH=P.length?P.map(p=>`<div class="tr"><img loading="lazy" src="${esc(p.capa||'img/int-av.jpg')}" alt=""><div><b>${esc(p.titulo)}</b><span>${esc([p.artista,p.bpm&&p.bpm+' BPM',p.tom,p.duracao,p.formato,p.tamanho].filter(Boolean).join(', '))}</span></div><a class="btn dl" href="${esc(p.arquivo)}" download>Baixar</a>${p.previa?`<audio controls preload="none" src="${esc(p.previa)}"></audio>`:''}</div>`).join('')
  :'';
+$$('[data-promos]').forEach(x=>x.innerHTML=PH);
 
 // Sábados: uma coluna por noite
 const S=[['10.10',24,3],['17.10',21,3],['24.10',18,3],['31.10',15,3],['14.11',12,3],['21.11',9,3],['28.11',7,2],['05.12',4,3],['19.12',1,3]];
@@ -41,7 +43,7 @@ const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isI
 customElements.define('x-v',class extends HTMLElement{connectedCallback(){
  if(this.firstChild)return;const n=this.getAttribute('n'),t=this.getAttribute('t'),som=this.hasAttribute('som');
  this.style.aspectRatio=this.getAttribute('r');
- this.innerHTML=`<video muted loop playsinline preload="none" poster="vid/${n}.jpg" data-src="vid/${n}.mp4" aria-label="${esc(t||(this.closest('#intersect')?'Johnny B e VINDAZ tocando':'VINDAZ tocando'))}"></video>${t?`<span class="cap">${esc(t)}</span>`:''}${som||calm?`<button aria-pressed="false">${som?'Ouvir':'Tocar'}</button>`:''}`;
+ this.innerHTML=`<video muted loop playsinline preload="none" poster="vid/${n}.jpg" data-src="vid/${n}.mp4" aria-label="${esc(t||$('b',this.closest('figure')||document.createElement('i'))?.textContent||(this.closest('#intersect')?'Johnny B e VINDAZ tocando':'VINDAZ tocando'))}"></video>${t?`<span class="cap">${esc(t)}</span>`:''}${som||calm?`<button aria-pressed="false">${som?'Ouvir':'Tocar'}</button>`:''}`;
  const v=$('video',this),b=$('button',this);v.muted=true;seen.observe(v);
  if(b)b.onclick=()=>{if(!som){v.paused?v.play():v.pause();return}
   if(v.muted){$$('video').forEach(o=>o!==v&&!o.muted&&mute(o));v.muted=false;v.play().catch(()=>{});b.textContent='Tirar som';b.setAttribute('aria-pressed','true')}else mute(v)}
@@ -87,7 +89,7 @@ fo.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData
 
 // Páginas por hash
 const views=$$('.view');let cur='hub';
-const titles={hub:'VINDAZ, diretor criativo e motion designer',curriculo:'Currículo, João Victor',dj:'Música, VINDAZ',promos:'Promos, VINDAZ',portfolio:'Design, VINDAZ','press-kit':'Press kit, VINDAZ',intersect:'Press kit, Intersect'};
+const titles={hub:'VINDAZ, diretor criativo e motion designer',curriculo:'Currículo, João Victor',dj:'Música, VINDAZ',promos:'Promos, VINDAZ',portfolio:'Design, VINDAZ','press-kit':'Press kit, VINDAZ',intersect:'Intersect, label de VINDAZ e Johnny B'};
 const go=first=>{const id=location.hash.slice(1)||'hub',el=document.getElementById(id)||$('#hub'),v=el.closest('.view')||$('#hub');
  const sw=v.id!==cur;if(sw)$$('video').forEach(o=>{if(!o.muted)mute(o)});views.forEach(x=>x.hidden=x!==v);cur=v.id;document.title=titles[cur];
  if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView()};

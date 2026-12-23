@@ -17,7 +17,7 @@
 <link rel="icon" href="img/int-av.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Michroma&family=Space+Mono:wght@400;700&family=Anton&family=JetBrains+Mono&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1223n">
+<link rel="stylesheet" href="style.css?v=1223r">
 </head>
 <body>
 
@@ -91,45 +91,29 @@
       </div>
   </header>
 
-  <nav class="tabs scroll" aria-label="Seções">
-    <a href="#animacoes">Animações</a><a href="#ao-vivo">Ao vivo</a><a href="#musica">Música</a><a href="#kits">Press kit</a><a href="#promos">Promos</a>
-  </nav>
-
-  <section class="rel sec paper">
-    <div >
-      <a href="#intersect" aria-label="Camus de Aquário, catálogo Intersect"><img width="1200" height="1200"  src="img/cv-camus.jpg" alt="Capa de Camus de Aquário: figura de frente para o mar à noite, com a constelação no céu"></a>
-      <div><h2 class="wide">Camus de Aquário</h2><p>INT 002. Faixa autoral, 122 BPM.</p></div>
-    </div>
-    <div >
-      <a href="#intersect" aria-label="Orfeu de Lira, catálogo Intersect"><img width="900" height="900"  src="img/cv-orfeu.jpg" alt="Capa de Orfeu de Lira: pintura clássica com disco preto e veias"></a>
-      <div><h2 class="wide">Orfeu de Lira</h2><p>INT 001. Faixa autoral, 126 BPM.</p></div>
-    </div>
-  </section>
-
-  <section id="animacoes" class="sec dark">
-    <h2 class="wide">Animações</h2>
-    <p class="sub">Visualizers que faço para as minhas faixas. Toque em “Ouvir” para ligar o som.</p>
-    <div class="row">
-      <x-v n="glock" r="9/16" som t="Band d’Glock, VINDAZ Remix"></x-v>
-      <x-v n="camus" r="9/16" som t="Camus de Aquário"></x-v>
-      <x-v n="khr" r="4/5" som t="Keep Their Heads Ringin"></x-v>
-      <x-v n="orfeu" r="9/16" som t="Orfeu de Lira"></x-v>
-      <x-v n="lira" r="9/16" t="Orfeu de Lira, Spotify Canvas"></x-v>
+  <section id="musica" class="sec dark">
+    <h2 class="wide">Faixas</h2>
+    <p class="sub">Autorais e remixes. Toque em “Ouvir” para ligar o som.</p>
+    <div class="fx">
+      <figure style="flex:0.5625"><x-v n="glock" r="9/16" som></x-v><figcaption><b>Band d’Glock</b><span>VINDAZ Remix, 130 BPM</span><p>O remix mais recente, com download grátis.</p><a href="https://soundcloud.com/intersect166/band-dglock-free-download">Ouvir no SoundCloud</a></figcaption></figure>
+      <figure style="flex:0.5625"><x-v n="camus" r="9/16" som></x-v><figcaption><b>Camus de Aquário</b><span>Autoral, 122 BPM, INT 002</span><p>O lado mais melódico e dark do meu som.</p><a href="#promos">Ouvir prévia e baixar</a></figcaption></figure>
+      <figure style="flex:0.8000"><x-v n="khr" r="4/5" som></x-v><figcaption><b>Keep Their Heads Ringin</b><span>Dr. Dre, remix, 126 BPM</span><p>Um clássico do hip-hop levado para a pista.</p><a href="https://soundcloud.com/intersect166/dr-dre-keep-your-heads-ringing">Ouvir no SoundCloud</a></figcaption></figure>
+      <figure style="flex:0.5625"><x-v n="orfeu" r="9/16" som></x-v><figcaption><b>Orfeu de Lira</b><span>Autoral, 126 BPM, INT 001</span><p>Groove hipnótico, com tensão que cresce aos poucos.</p><a href="#promos">Ouvir prévia e baixar</a></figcaption></figure>
     </div>
   </section>
 
   <section id="ao-vivo" class="capa som"><video class="bg" muted loop playsinline preload="none" poster="vid/somw.jpg" data-v="som" aria-hidden="true"></video><h2 class="h1 wide">Ao vivo</h2><p class="placa">House e tech house na base, com espaço para breakbeat, indie dance, progressive e melodic. Groove na frente, baixo firme e um set que muda de cor conforme a pista responde.</p></section>
 
-  <section id="musica" class="sec dark">
-    <h2 class="wide">Música</h2>
-    <p class="sub">Remixes da Intersect, todos com download grátis no SoundCloud.</p>
+  <section id="remixes" class="sec dark">
+    <h2 class="wide">Remixes</h2>
+    <p class="sub">Todos com download grátis no SoundCloud da Intersect.</p>
     <div class="disks" data-remixes></div>
     <p class="acts"><a class="btn" href="https://soundcloud.com/intersect166">Abrir o SoundCloud da Intersect</a></p>
   </section>
 
 
   <section id="kits" class="kits">
-    <a class="capa porta" href="#intersect"><img width="900" height="1350" class="foto" src="img/d2.jpg" alt="Dupla tocando na cabine"><span class="h1 wide">Intersect</span><span class="placa">Press kit do selo</span></a>
+    <div class="capa porta p-int"><img width="900" height="1350" class="foto" src="img/d2.jpg" alt="VINDAZ e Johnny B tocando na cabine"><a class="h1 wide" href="#intersect">Intersect</a><span class="placa">Label própria, que toco com Johnny B, <a href="https://www.instagram.com/johnnyb_______/">@johnnyb_______</a></span></div>
     <a class="capa porta" href="#press-kit"><img width="900" height="1350" class="foto" src="img/k1.jpg" alt="VINDAZ de óculos escuros, em dupla exposição"><span class="h1 wide">VINDAZ</span><span class="placa">Press kit do artista</span></a>
   </section>
 
@@ -295,23 +279,24 @@
 
 <!-- ───────────── PRESS KIT VINDAZ ───────────── -->
 <main id="press-kit" class="view kit" hidden>
-  <div class="bar over"><a href="#dj">Música</a><a href="#intersect">Kit da Intersect</a></div>
-  <header class="capa kitv sobre"><img width="1400" height="2100" class="foto" src="img/p1.jpg" alt="VINDAZ de óculos escuros, sombra dura do flash na parede"><h1 class="wide">VINDAZ</h1><p class="placa">DJ, produtor e diretor criativo. Ribeirão Preto, Brasil.</p><p class="acts"><a class="btn" href="mailto:vindaz.dj@gmail.com?subject=Booking%20VINDAZ">Contratar</a><a class="btn line dl" href="press/VINDAZ-press-kit.zip" download>Baixar kit completo</a></p></header>
+  <div class="bar over"><a href="#dj">Música</a><a href="#intersect">Intersect</a></div>
+  <header class="capa kitv sobre"><img width="1400" height="2100" class="foto" src="img/p1.jpg" alt="VINDAZ de óculos escuros, sombra dura do flash na parede"><h1 class="wide">VINDAZ</h1><p class="placa">DJ, produtor e diretor criativo. Ribeirão Preto, Brasil.</p><p class="acts"><a class="btn" href="mailto:vindaz.dj@gmail.com?subject=Booking%20VINDAZ">Contratar</a><a class="btn line dl" href="press/VINDAZ-press-kit.zip" download>Baixar kit completo</a><a class="btn line" href="#fotos">Fotos para flyer</a></p></header>
   <section class="sec duas paper"><h2 class="wide">Bio</h2><div class="cont">
     <p id="bio-v" class="lead">VINDAZ é o projeto de João Victor, DJ, produtor e diretor criativo de Ribeirão Preto. A base do set é house e tech house: groove na frente, baixo firme e atenção na pista. A partir daí ele abre caminho para outras vertentes, do breakbeat e do indie dance ao progressive e ao melodic house.<br><br>No estúdio, essa mistura ganha dois lados. Os remixes levam pop, hip-hop e clássicos para a pista; o mais recente é Band d’Glock. As autorais Orfeu de Lira e Camus de Aquário mostram o lado mais melódico e dark, com grooves hipnóticos e tensão que cresce aos poucos.<br><br>Diretor criativo de formação prática, ele também assina as próprias capas e visualizers. Música e imagem nascem juntas.<br><br>Ao lado de Johnny B, comanda a Intersect, selo independente que estreou com remixes para Britney Spears, Ciara, Dr. Dre, Outwork e Tame Impala.</p>
     <p class="acts"><button class="btn" data-copy="bio-v">Copiar bio</button></p>
     <details><summary>Versão curta</summary><p id="bio-vc">DJ, produtor e diretor criativo de Ribeirão Preto, VINDAZ parte do house e do tech house e passeia por breakbeat, indie dance, progressive e melodic house. É metade da Intersect, ao lado de Johnny B.</p><p class="acts"><button class="btn" data-copy="bio-vc">Copiar versão curta</button></p></details></div></section>
-  <section class="sec duas dark"><h2 class="wide">Ouça</h2><div class="cont"><div class="duo"><x-v n="camus" r="9/16" som t="Camus de Aquário, INT 002"></x-v><x-v n="orfeu" r="9/16" som t="Orfeu de Lira, INT 001"></x-v></div><p class="lead">Os cinco remixes da Intersect têm download grátis no SoundCloud.</p><p class="acts"><a class="btn" href="https://soundcloud.com/vindaz">SoundCloud do VINDAZ</a></p></div></section>
+  <section class="sec duas dark"><h2 class="wide">Ouça</h2><div class="cont"><h3>Autorais</h3><div data-promos></div><h3>Remixes</h3><ul class="player" data-player></ul><p class="acts"><a class="btn" href="https://soundcloud.com/vindaz">SoundCloud do VINDAZ</a><a class="btn line" href="https://soundcloud.com/intersect166">SoundCloud da Intersect</a></p></div></section>
   <section class="capa som"><video class="bg" muted loop playsinline preload="none" poster="vid/somw.jpg" data-v="som" aria-hidden="true"></video><h2 class="h1 wide">Ao vivo</h2><p class="placa">House e tech house na base, com espaço para breakbeat, indie dance, progressive e melodic. Groove na frente, baixo firme e um set que muda de cor conforme a pista responde.</p></section>
-  <section class="sec paper"><h2 class="wide">Fotos</h2><p class="sub">Toque para ampliar.</p><div class="tres"><img width="1000" height="1500" loading="lazy" data-z src="img/p1.jpg" alt="VINDAZ de óculos escuros, com o fone no pescoço"><img width="1000" height="1500" loading="lazy" data-z src="img/k1.jpg" alt="VINDAZ segurando o fone, em dupla exposição"><img width="1000" height="1500" loading="lazy" data-z src="img/p4.jpg" alt="VINDAZ ajustando o fone com as duas mãos"></div><div class="tres"><img width="1000" height="1500" loading="lazy" data-z src="img/n1.jpg" alt="VINDAZ com a mão no fone, olhando para os decks"><img width="1000" height="1500" loading="lazy" data-z src="img/n2.jpg" alt="VINDAZ na cabine, com o fone no pescoço"><img width="640" height="960" loading="lazy" data-z src="img/n3.jpg" alt="VINDAZ sorrindo enquanto mixa em casa"></div><div class="pho"><img width="1000" height="1500" loading="lazy" data-z src="img/p8.jpg" alt="VINDAZ mixando"><img width="1000" height="1500" loading="lazy" data-z src="img/p5.jpg" alt="Perfil borrado em movimento"><img width="1000" height="1500" loading="lazy" data-z src="img/p9.jpg" alt="VINDAZ com a mão no fone, de perto"><img width="1000" height="1500" loading="lazy" data-z src="img/p10.jpg" alt="Perfil em longa exposição"><img width="1000" height="1500" loading="lazy" data-z src="img/p7.jpg" alt="Perfil de óculos escuros, quase no escuro"><img width="1000" height="1500" loading="lazy" data-z src="img/p12.jpg" alt="VINDAZ sorrindo, com rastro de luz"><img width="1000" height="1500" loading="lazy" data-z src="img/p11.jpg" alt="VINDAZ em dupla exposição, com uma garrafa"><img width="1000" height="1500" loading="lazy" data-z src="img/p2.jpg" alt="VINDAZ na parede de concreto, metade em negativo"></div></section>
+  <section id="fotos" class="sec paper"><h2 class="wide">Fotos para flyer</h2><p class="sub">Recortadas, em cor, com fundo transparente e em alta. O pacote traz também as fotos inteiras, em cor.</p><div class="rcs"><a class="dl" href="press/fotos/VINDAZ-recorte-1.png" download><img width="800" height="800" loading="lazy" src="img/rc1.webp" alt="VINDAZ de frente, de óculos escuros, sem fundo"><span>Baixar PNG 1</span></a><a class="dl" href="press/fotos/VINDAZ-recorte-2.png" download><img width="800" height="800" loading="lazy" src="img/rc2.webp" alt="VINDAZ de lado, com o fone no pescoço, sem fundo"><span>Baixar PNG 2</span></a><a class="dl" href="press/fotos/VINDAZ-recorte-3.png" download><img width="800" height="800" loading="lazy" src="img/rc3.webp" alt="VINDAZ segurando o fone, em dupla exposição, sem fundo"><span>Baixar PNG 3</span></a><a class="dl" href="press/fotos/VINDAZ-recorte-4.png" download><img width="800" height="800" loading="lazy" src="img/rc4.webp" alt="VINDAZ com as mãos no fone, sem fundo"><span>Baixar PNG 4</span></a></div><p class="acts"><a class="btn dl" href="press/VINDAZ-fotos-flyer.zip" download>Baixar todas as fotos</a></p></section>
+  <section class="sec paper"><h2 class="wide">Galeria</h2><p class="sub">Toque para ampliar.</p><div class="tres"><img width="1000" height="1500" loading="lazy" data-z src="img/p1.jpg" alt="VINDAZ de óculos escuros, com o fone no pescoço"><img width="1000" height="1500" loading="lazy" data-z src="img/k1.jpg" alt="VINDAZ segurando o fone, em dupla exposição"><img width="1000" height="1500" loading="lazy" data-z src="img/p4.jpg" alt="VINDAZ ajustando o fone com as duas mãos"></div><div class="tres"><img width="1000" height="1500" loading="lazy" data-z src="img/n1.jpg" alt="VINDAZ com a mão no fone, olhando para os decks"><img width="1000" height="1500" loading="lazy" data-z src="img/n2.jpg" alt="VINDAZ na cabine, com o fone no pescoço"><img width="640" height="960" loading="lazy" data-z src="img/n3.jpg" alt="VINDAZ sorrindo enquanto mixa em casa"></div><div class="pho"><img width="1000" height="1500" loading="lazy" data-z src="img/p8.jpg" alt="VINDAZ mixando"><img width="1000" height="1500" loading="lazy" data-z src="img/p5.jpg" alt="Perfil borrado em movimento"><img width="1000" height="1500" loading="lazy" data-z src="img/p9.jpg" alt="VINDAZ com a mão no fone, de perto"><img width="1000" height="1500" loading="lazy" data-z src="img/p10.jpg" alt="Perfil em longa exposição"><img width="1000" height="1500" loading="lazy" data-z src="img/p7.jpg" alt="Perfil de óculos escuros, quase no escuro"><img width="1000" height="1500" loading="lazy" data-z src="img/p12.jpg" alt="VINDAZ sorrindo, com rastro de luz"><img width="1000" height="1500" loading="lazy" data-z src="img/p11.jpg" alt="VINDAZ em dupla exposição, com uma garrafa"><img width="1000" height="1500" loading="lazy" data-z src="img/p2.jpg" alt="VINDAZ na parede de concreto, metade em negativo"></div></section>
   <footer class="foot"><h2 class="wide">Booking</h2><p><a href="mailto:vindaz.dj@gmail.com?subject=Booking%20VINDAZ">vindaz.dj@gmail.com</a></p><p class="foot-l"><a href="https://www.instagram.com/_vindaz/">Instagram</a><a href="https://soundcloud.com/vindaz">SoundCloud</a></p></footer>
 </main>
 
 <!-- ───────────── PRESS KIT INTERSECT ───────────── -->
 <main id="intersect" class="view kit int" hidden>
-  <div class="bar"><a href="#dj">Música</a><a href="#press-kit">Kit do VINDAZ</a></div>
-  <header class="capa"><video class="bg" muted loop playsinline preload="none" poster="vid/duplaw.jpg" data-v="dupla" aria-hidden="true"></video><p class="selo" aria-hidden="true">INT<br>ERS<br>ECT<br>2026</p><h1 class="wide m">Intersect</h1><p class="placa">Selo independente de música eletrônica, por Johnny B e VINDAZ.</p></header>
-  <section class="sec duas paper"><h2 class="wide">O selo</h2><div class="cont"><p id="bio-i" class="lead">A Intersect é o ponto em que Johnny B e VINDAZ se encontram. Nasceu em Ribeirão Preto, em 2026, com remixes que levam pop, hip-hop e clássicos de pista para o house. Circus, 1, 2 Step, Dracula, Elektro e Keep Their Heads Ringin saíram com download grátis. Com Orfeu de Lira, o selo abre o catálogo próprio: cada número ganha uma pintura, um disco e as veias que atravessam tudo.</p><p class="acts"><button class="btn" data-copy="bio-i">Copiar bio</button><a class="btn line dl" href="press/INTERSECT-press-kit.zip" download>Baixar kit completo</a></p></div></section>
+  <div class="bar"><a href="#dj">Música</a><a href="#press-kit">Press kit</a></div>
+  <header class="capa"><video class="bg" muted loop playsinline preload="none" poster="vid/duplaw.jpg" data-v="dupla" aria-hidden="true"></video><p class="selo" aria-hidden="true">INT<br>ERS<br>ECT<br>2026</p><h1 class="wide m">Intersect</h1><p class="placa">Label própria, que toco com Johnny B, <a href="https://www.instagram.com/johnnyb_______/">@johnnyb_______</a></p></header>
+  <section class="sec duas paper"><h2 class="wide">A label</h2><div class="cont"><p id="bio-i" class="lead">A Intersect é o ponto em que Johnny B e VINDAZ se encontram. Nasceu em Ribeirão Preto, em 2026, com remixes que levam pop, hip-hop e clássicos de pista para o house. Circus, 1, 2 Step, Dracula, Elektro e Keep Their Heads Ringin saíram com download grátis. Com Orfeu de Lira, o selo abre o catálogo próprio: cada número ganha uma pintura, um disco e as veias que atravessam tudo.</p></div></section>
   <section class="sec dark"><h2 class="wide">Catálogo</h2><div class="cat"><figure><img width="900" height="900" data-z  src="img/cv-orfeu.jpg" alt="Capa de Orfeu de Lira"><figcaption><b>INT 001</b> Orfeu de Lira, VINDAZ</figcaption></figure><figure><img width="1200" height="1200" data-z  src="img/cv-camus.jpg" alt="Capa de Camus de Aquário"><figcaption><b>INT 002</b> Camus de Aquário, VINDAZ</figcaption></figure></div></section>
   <section class="sec paper"><h2 class="wide">Remixes</h2><p class="sub">Toque no disco para ouvir. Todos têm download grátis no SoundCloud.</p><ul class="player" data-player></ul></section>
   <section class="sec dark"><h2 class="wide">A dupla</h2><div class="tres"><img width="1000" height="1500" loading="lazy" data-z src="img/n4.jpg" alt="Johnny B e VINDAZ atrás dos decks, apontando para a câmera"><img width="1000" height="1500" loading="lazy" data-z src="img/n7.jpg" alt="VINDAZ mixando e Johnny B sorrindo ao lado"><img width="1000" height="1500" loading="lazy" data-z src="img/d6.jpg" alt="A dupla em movimento, borrada pela longa exposição"></div></section>
@@ -322,5 +307,5 @@
 <div class="grao" aria-hidden="true"></div>
 <dialog id="zoom"><button aria-label="Fechar">Fechar</button><img alt=""></dialog>
 <script src="promos/promos.js?v=1797531886"></script>
-<script src="app.js?v=1223n"></script>
+<script src="app.js?v=1223r"></script>
 </body></html>
