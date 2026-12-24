@@ -91,8 +91,8 @@ fo.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData
  const mail=()=>{location.href='mailto:vindaz.dj@gmail.com?subject='+encodeURIComponent('Orçamento: '+d.servico)+'&body='+encodeURIComponent(`Nome: ${d.nome}\nContato: ${d.contato}\nServiço: ${d.servico}\nPrazo: ${d.prazo}\n\n${d.mensagem}`)};
  if(!ORC){mail();fs.textContent='Abri o seu e-mail com o pedido pronto. É só enviar.';return}
  b.disabled=true;fs.textContent='Enviando…';
- try{const r=await(await fetch(ORC,{method:'POST',body:new URLSearchParams(d)})).json();if(!r.ok)throw 0;fo.reset();fs.textContent='Recebi seu pedido. Respondo pelo contato que você deixou.'}
- catch{fs.textContent='Não consegui enviar por aqui. Abri o seu e-mail com o pedido pronto.';mail()}
+ try{const r=await(await fetch(ORC,{method:'POST',body:new URLSearchParams(d)})).json();if(!r.ok)throw 0;fo.reset();fs.textContent='Pedido recebido. Respondo pelo contato que você informou.'}
+ catch{fs.textContent='O envio falhou. Abri o seu e-mail com o pedido preenchido; é só enviar.';mail()}
  b.disabled=false};
 
 // Páginas por hash
@@ -100,7 +100,7 @@ const views=$$('.view');let cur='inicio',clique=false;const pos={};
 // Ao voltar de um trabalho, a página abre onde a pessoa estava
 addEventListener('click',e=>{if(e.target.closest?.('a[href^="#"]')){pos[cur]=scrollY;clique=true;setTimeout(()=>clique=false,300)}},true);
 
-const titles={inicio:'VINDAZ | João Victor',curriculo:'Currículo, João Victor',promos:'Promos, VINDAZ',portfolio:'Trabalhos, João Victor','press-kit':'Press kit, VINDAZ',intersect:'Intersect, label de VINDAZ e Johnny B'};
+const titles={inicio:'VINDAZ | João Victor',curriculo:'Currículo, João Victor',promos:'Promos, VINDAZ',portfolio:'Trabalhos, João Victor','press-kit':'Press kit, VINDAZ',intersect:'Intersect, selo de VINDAZ e Johnny B'};
 const go=first=>{const id=location.hash.slice(1)||'inicio',el=document.getElementById(id)||$('#inicio'),v=el.closest('.view')||$('#inicio');
  const sw=v.id!==cur;if(sw)$$('video').forEach(o=>{if(!o.muted)mute(o)});views.forEach(x=>x.hidden=x!==v);cur=v.id;document.title=titles[cur];
  if(sw&&!clique&&pos[v.id]!=null)scrollTo({top:pos[v.id],behavior:'instant'});else if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView()};
