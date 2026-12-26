@@ -35,7 +35,7 @@ $$('[data-promos]').forEach(x=>x.innerHTML=PH);
 
 // Sábados: uma coluna por noite
 const S=[['10.10',24,3],['17.10',21,3],['24.10',18,3],['31.10',15,3],['14.11',12,3],['21.11',9,3],['28.11',7,2],['05.12',4,3],['19.12',1,3],['26.12',27,3]];
-$('[data-wall]').innerHTML=S.map(([d,a,n])=>`<div><b>${d}</b>${Array.from({length:n},(_,k)=>`<img data-z width="640" height="800" loading="lazy" src="img/sab${String(a+k).padStart(2,'0')}.jpg" alt="Flyer do sábado ${d}, atração ${k+1}">`).join('')}</div>`).join('');
+$('[data-wall]').innerHTML=[...S].reverse().map(([d,a,n])=>`<div><b>${d}</b>${Array.from({length:n},(_,k)=>`<img data-z width="640" height="800" loading="lazy" src="img/sab${String(a+k).padStart(2,'0')}.jpg" alt="Flyer do sábado ${d}, atração ${k+1}">`).join('')}</div>`).join('');
 
 // Vídeos: tocam mudos quando aparecem; um som por vez
 const mute=v=>{v.muted=true;const b=v.parentNode.querySelector('button');if(b&&v.parentNode.hasAttribute('som')){b.textContent='Ouvir';b.setAttribute('aria-pressed','false')}};
