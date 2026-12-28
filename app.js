@@ -75,6 +75,14 @@ const open=i=>{const z=$('img',Z);z.src=i.src;z.alt=i.alt;Z.showModal()};
 addEventListener('click',e=>{if(e.target.matches?.('img[data-z]'))open(e.target);else if(Z.contains(e.target))Z.close()});
 addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('img[data-z]')){e.preventDefault();open(e.target)}});
 
+// Serviços: a rolagem abre uma linha por vez; o mouse também abre. Toque numa linha fechada leva até ela, na aberta vai para o trabalho
+const sw=$('.sv-w'),ln=$$('.ln');let ab=0,ul=0,mp=''; // mp: o navegador avisa "mouse moveu" quando só a página rolou; vale apenas se a posição mudou
+
+const abre=i=>{if(i!==ab){ab=i;ln.forEach((l,k)=>l.classList.toggle('on',k===i))}},curso=()=>sw.offsetHeight-innerHeight+56;
+addEventListener('scroll',()=>{const d=curso();if(d<=0)return;const i=Math.max(0,Math.min(ln.length-1,Math.floor((56-sw.getBoundingClientRect().top)/d*ln.length)));if(i!==ul)abre(ul=i)},{passive:true});
+ln.forEach((l,i)=>{l.addEventListener('pointermove',e=>{const p=e.screenX+','+e.screenY;if(e.pointerType==='mouse'&&mp&&p!==mp)abre(i);mp=p});l.addEventListener('focusin',()=>l.matches(':focus-within:has(:focus-visible)')&&abre(i));
+ l.addEventListener('click',e=>{if(l.classList.contains('on')||curso()<=0)return;e.preventDefault();scrollTo({top:scrollY+sw.getBoundingClientRect().top-56+curso()*(i+.5)/ln.length,behavior:calm?'instant':'smooth'})})});
+
 // Copiar bio
 $$('[data-copy]').forEach(b=>b.onclick=async()=>{const t=b.textContent;try{await navigator.clipboard.writeText($('#'+b.dataset.copy).innerText);b.textContent='Copiado'}catch{getSelection().selectAllChildren($('#'+b.dataset.copy));b.textContent='Texto selecionado'}setTimeout(()=>b.textContent=t,1800)});
 if(embed)$$('.dl').forEach(d=>d.classList.add('off'));
