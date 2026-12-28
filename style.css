@@ -611,3 +611,11 @@ html:has(#inicio:not([hidden])){overflow:hidden;overscroll-behavior:none}
 #oficio{padding-top:0;padding-bottom:0;background:none;border-top:0}#oficio>h2{font-size:clamp(30px,7.2vw,124px);line-height:1;margin-left:-.04em}
 #oficio>.sv-w{margin-top:var(--s7)}#oficio .sv-p{padding-top:0}
 .ln.recolhida .ln-a{pointer-events:none}.case>.how+.bd-letras{margin-top:var(--gut)}
+/* Ferramentas do currículo: janelas reais; no Cavalry o vídeo toca e a agulha anda junto */
+.ferr{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5) var(--gut);margin-bottom:var(--s6)}.ferr figure{margin:0}.ferr figcaption{margin-top:var(--s4)}.ferr figcaption b,.ferr figcaption span{display:block}.ferr figcaption b{font-size:20px}.ferr figcaption span{margin-top:var(--s1);max-width:48ch}
+.jan{position:relative;aspect-ratio:1337/1177;overflow:hidden;border-radius:10px;background:#2a2a2a}.jan>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.jan x-v{position:absolute;left:4.56%;top:4.33%;width:68.7%;height:43.9%;aspect-ratio:auto!important;margin:0;border:0;border-radius:0}.jan x-v video,.jan x-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.jan x-v button{display:none}
+.jan>i{position:absolute;top:58.3%;bottom:2%;left:49.96%;width:2px;margin-left:-1px;background:#7fd6b8}
+@media(max-width:671px){.ferr{grid-template-columns:1fr}}
+.ferr figcaption b{font-family:Archivo,sans-serif;font-weight:600}
+@media(min-width:672px){.cv-b:has(.ferr)>.faz{grid-column:2/-1}}

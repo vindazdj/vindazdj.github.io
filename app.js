@@ -144,3 +144,6 @@ const go=first=>{const de=cur;const id=location.hash.slice(1)||'inicio',el=docum
 history.scrollRestoration='manual';
 addEventListener('hashchange',go);go(true);
 }
+
+// Currículo: a agulha da linha do tempo acompanha o vídeo na janela do Cavalry
+document.querySelectorAll('.jan x-v').forEach(x=>{const v=x.querySelector('video'),i=x.parentNode.querySelector(':scope>i');if(!v)return;const f=()=>{if(v.duration)i.style.left=49.96+49.07*v.currentTime/v.duration+'%';if(!v.paused)requestAnimationFrame(f)};v.addEventListener('play',f)});
