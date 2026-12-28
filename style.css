@@ -20,7 +20,7 @@ a{color:inherit;text-underline-offset:.2em}
 .wide{font-family:var(--tec);font-weight:400;font-synthesis:none;text-transform:uppercase;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
 
 /* superfícies */
-.paper,.kit,#portfolio,.c-claro{color:var(--fundo);--k:color-mix(in srgb,var(--fundo) 72%,var(--meio));background:linear-gradient(168deg,var(--branco) 0,color-mix(in srgb,var(--branco) 62%,var(--meio)) 48%,color-mix(in srgb,var(--branco) 88%,var(--meio)) 100%)}
+.paper,.kit,.c-claro{color:var(--fundo);--k:color-mix(in srgb,var(--fundo) 72%,var(--meio));background:linear-gradient(168deg,var(--branco) 0,color-mix(in srgb,var(--branco) 62%,var(--meio)) 48%,color-mix(in srgb,var(--branco) 88%,var(--meio)) 100%)}
 .dark,.foot,.intro,.c-escuro,.c-medio{color:var(--branco);--k:color-mix(in srgb,var(--branco) 70%,var(--meio));border-top:1px solid color-mix(in srgb,var(--meio) 40%,transparent)}
 body,.dark,.foot,.intro,.c-escuro{background:linear-gradient(#ffffff0a 1px,#0000 1px) 0 0/100% 128px,linear-gradient(90deg,#ffffff0a 1px,#0000 1px) calc(var(--pad) - 1px) 0/calc((100% - var(--pad)*2)/4) 100%,radial-gradient(110% 70% at 85% 8%,color-mix(in srgb,var(--meio) 34%,var(--fundo)),#0000 70%),var(--fundo)}
 .c-medio{background:radial-gradient(90% 60% at 20% 15%,color-mix(in srgb,var(--meio) 80%,var(--branco)),#0000 75%),linear-gradient(200deg,var(--meio),color-mix(in srgb,var(--meio) 35%,var(--fundo)) 75%)}
@@ -245,7 +245,7 @@ details{margin-top:var(--s6);max-width:40em}summary{cursor:pointer;font:700 14px
 /* portfólio por grupos: currículo, IA, Art House com labels, artistas, marcas */
 .idx>div{display:flex;flex-wrap:wrap;gap:0 var(--s5);padding-bottom:var(--s4)}
 .idx>div a{border:0;padding:var(--s3) 0;font:400 16px/1.4 var(--mono);letter-spacing:0;text-transform:none}
-.sub-c>h3{font-size:clamp(26px,4.6vw,76px);line-height:1;margin-left:-.04em}
+.sub-c>h1{font-size:clamp(26px,4.6vw,76px);line-height:1;margin-left:-.04em}
 .how .h{margin:0;font:800 clamp(24px,2.6vw,38px)/1.15 Archivo,sans-serif;letter-spacing:-.02em}
 .grupo>.logo img{width:min(100%,900px)}
 .labs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--gut)}
@@ -429,10 +429,10 @@ html:has(#inicio:not([hidden])){overflow:hidden;overscroll-behavior:none}
 @media(min-width:672px){.kits{grid-template-columns:repeat(3,1fr)}.kits .capa .h1{font-size:3vw}}
 
 /* cases: peça primeiro, texto curto e ficha; legenda só onde há uma decisão a explicar */
-#portfolio dl{grid-template-columns:104px 1fr}
-#portfolio .sub-c>.txt>p,#portfolio .lado .txt>p,#portfolio .duas-v .txt>p{font-size:clamp(20px,1.9vw,28px);line-height:1.4}
-#portfolio .lado>.txt{display:grid;align-content:end;gap:var(--s6)}.lado>.txt>p,.lado>.txt>dl{grid-column:1/-1}
-.leg{display:grid;gap:var(--s2) var(--gut)}.how .leg h4{margin:0;font:800 20px/1.3 Archivo,sans-serif}.leg p{font-size:18px;line-height:1.45;max-width:36em;text-wrap:pretty}
+.caso dl{grid-template-columns:104px 1fr}
+.caso .sub-c>.txt>p,.caso .lado .txt>p,.caso .duas-v .txt>p{font-size:clamp(20px,1.9vw,28px);line-height:1.4}
+.caso .lado>.txt{display:grid;align-content:end;gap:var(--s6)}.lado>.txt>p,.lado>.txt>dl{grid-column:1/-1}
+.leg{display:grid;gap:var(--s2) var(--gut)}.how .leg h2{margin:0;font:800 20px/1.3 Archivo,sans-serif}.leg p{font-size:18px;line-height:1.45;max-width:36em;text-wrap:pretty}
 .how>.leg+*{margin-top:var(--s4)}.how>.leg~*+*{margin-top:calc(var(--gut) - var(--s4))}
 @media(min-width:672px){.leg{grid-template-columns:4fr 8fr}}
 /* hero do Portfólio: a pintura fica na cor original; sombra só embaixo, para ler o título */
@@ -445,3 +445,32 @@ html:has(#inicio:not([hidden])){overflow:hidden;overscroll-behavior:none}
 .sab-d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}@media(max-width:671px){.sab-d{gap:var(--s2)}}
 @media(min-width:672px){.sab-n{display:grid;gap:var(--gut)}.wall{gap:var(--gut)}.wall div{gap:var(--gut)}}.sab-n img{width:100%}
 .bcs-j img{width:100%}@media(max-width:671px){.g3.bcs-j{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Portfólio: quem faço, trabalhos (cada um uma vez), serviços, prova, orçamento */
+.abre-t2{padding-block:calc(var(--sec)*.8)}
+.obras>*+*{margin-top:var(--gut)}.obras>h2{font-size:clamp(30px,7.2vw,124px);line-height:1;margin-left:-.04em}
+.cabo{display:grid;gap:var(--s4) var(--gut);align-items:end;scroll-margin-top:88px}.obras>.cabo{margin:var(--head) 0 var(--s7)}.obras>.fila+.cabo{margin-top:var(--sec)}
+.cabo h3{font-size:clamp(22px,2.8vw,44px)}.cabo h3 img{width:min(100%,420px)}.cabo p{font-size:18px;line-height:1.45;max-width:36em;text-wrap:pretty}
+.fila{display:grid;gap:var(--s7) var(--gut)}.obras>.fila+.fila{margin-top:var(--s8)}
+.fila a{display:block;text-decoration:none}.fila img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.fila b{display:block;margin-top:var(--s4);font-size:20px;line-height:1.25}.fila a>span{display:block;margin-top:var(--s1);font-size:16px;line-height:1.45;color:var(--k);max-width:40ch;text-wrap:pretty}
+.fila a:hover b{text-decoration:underline;text-underline-offset:.2em}.fila x-v button{display:none}
+.fila x-v[n=orfeu] video{object-position:50% 25.6%}
+@media(max-width:671px){.f-3,.f-4{grid-template-columns:1fr 1fr}.f-3>:first-child{grid-column:1/-1}.f-3 b,.f-4 b{font-size:18px}.f-3 a>span,.f-4 a>span{font-size:15px}}
+@media(min-width:672px){.cabo{grid-template-columns:1fr 1fr}.f-dl{grid-template-columns:minmax(0,2.222fr) minmax(0,1fr)}.f-ld{grid-template-columns:minmax(0,1fr) minmax(0,2.222fr)}.f-3{grid-template-columns:repeat(3,minmax(0,1fr))}.f-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* serviços: lista de texto, a imagem já apareceu em Trabalhos */
+.sv-l{list-style:none;margin-bottom:0;padding:0}.sv-l li{display:grid;gap:var(--s3) var(--gut);padding:var(--s6) 0;border-top:1px solid color-mix(in srgb,var(--fundo) 45%,transparent)}
+.sv-l b{font:400 clamp(18px,1.8vw,26px)/1.25 var(--tec);letter-spacing:-.03em}.sv-l p{font-size:18px;line-height:1.45;max-width:34em;text-wrap:pretty}.sv-l span{font-size:15px;line-height:1.5;color:var(--k)}.sv-l a{font-size:15px;width:fit-content;padding:var(--s2) 0}
+@media(min-width:672px){.sv-l li{grid-template-columns:1fr 1fr}}
+@media(min-width:1056px){.sv-l li{grid-template-columns:4fr 4fr 2.5fr;column-gap:var(--s9)}.sv-l a{grid-column:2}.sv-l span{grid-row:1/3;grid-column:3}}
+/* página de cada trabalho */
+.caso .sub-c>h1{font-size:clamp(32px,7.2vw,124px);line-height:1}.caso .sub-c{padding-top:var(--head)}
+.caso .g-int{grid-template-columns:minmax(0,.5625fr) minmax(0,1fr)}
+.prox{padding:var(--sec) var(--pad)}.px{display:grid;gap:var(--s5) var(--gut);text-decoration:none;align-items:center}.px img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.px span{color:var(--k)}.px b{display:block;margin:var(--s3) 0 var(--s4);font-size:clamp(26px,4.4vw,72px)}.px p{font-size:18px;max-width:30em}.px:hover b{color:var(--acento)}
+@media(min-width:672px){.px{grid-template-columns:5fr 7fr}}
+#dj .disks{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:671px){.t4{gap:var(--s3)}.t4 div{gap:var(--s3)}.t4{font-size:clamp(8.5px,2.5vw,11px)}}
+.dois{aspect-ratio:4/5;display:grid;grid-template-rows:1fr 1fr}.fila .dois img{height:100%;aspect-ratio:auto;min-height:0}
+.caso .case>.sw{margin-top:var(--gut)}
+@media(min-width:672px){#dj .kits .placa{min-height:calc(2.7em + var(--s2)*2)}}

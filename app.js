@@ -13,7 +13,8 @@ const R=[
  ['1, 2 Step','Ciara, 130 BPM','step','ciara-1-2-step-intersect-remix'],
  ['Elektro','Outwork, 124 BPM','elektro','elektro-vindaz-intersect-remix'],
  ['Keep Their Heads Ringin','Dr. Dre, 126 BPM','ringin','dr-dre-keep-your-heads-ringing']];
-$('[data-remixes]').innerHTML=R.map(([t,a,i,u])=>`<a href="${SC+u}"><img loading="lazy" src="img/dk-${i}.jpg" alt="Disco de ${t}"><b>${t}</b><span>${a}</span></a>`).join('');
+// Os dois remixes com vídeo em Faixas não se repetem nos discos
+$('[data-remixes]').innerHTML=R.filter(r=>!['glock','ringin'].includes(r[2])).map(([t,a,i,u])=>`<a href="${SC+u}"><img loading="lazy" src="img/dk-${i}.jpg" alt="Disco de ${t}"><b>${t}</b><span>${a}</span></a>`).join('');
 $('[data-free]').innerHTML=R.map(([t,a,i,u])=>`<div class="tr o"><img loading="lazy" src="img/dk-${i}.jpg" alt=""><div><b>${t}</b><span>${a}</span></div><a class="btn" href="${SC+u}">Baixar no SoundCloud</a></div>`).join('');
 // Player: um aberto por vez. O som vem do SoundCloud; dentro do visualizador do Claude (embed) ficam só os links
 $$('[data-player]').forEach(pl=>{
@@ -81,8 +82,6 @@ if(embed)$$('.dl').forEach(d=>d.classList.add('off'));
 // Data some depois da festa
 $$('[data-ate]').forEach(g=>{if(Date.now()>new Date(g.dataset.ate))g.remove()});
 
-// Prévia no índice do portfólio
-const ip=$('.idx-p');$$('.idx a').forEach(a=>{a.onmouseenter=()=>{if(a.dataset.i)ip.src=a.dataset.i;ip.hidden=!a.dataset.i}});$('.idx').onmouseleave=()=>ip.hidden=true;
 
 // Pedido de orçamento: vai para a planilha dele (ferramentas/orcamentos.gs). Sem endereço configurado, abre o e-mail já preenchido
 const ORC='https://script.google.com/macros/s/AKfycbx5h2ZUGK7xZ31CecdyCqGRlTXpvTUBXc2QxFL6dW8dZ1WHwtk3H8faBBY7NFcMt0-yuQ/exec';
@@ -102,7 +101,7 @@ addEventListener('click',e=>{if(e.target.closest?.('a[href^="#"]')){pos[location
 
 const titles={inicio:'VINDAZ | João Victor',curriculo:'Currículo, João Victor',promos:'Promos, VINDAZ',design:'Portfólio, João Victor',dj:'VINDAZ, DJ e produtor',contato:'Contato, VINDAZ','press-kit':'Press kit, VINDAZ',intersect:'Intersect, selo de VINDAZ e Johnny B'};
 const go=first=>{const id=location.hash.slice(1)||'inicio',el=document.getElementById(id)||$('#inicio'),v=el.closest('.view')||$('#inicio');
- const sw=v.id!==cur;if(sw)$$('video').forEach(o=>{if(!o.muted)mute(o)});views.forEach(x=>x.hidden=x!==v);cur=v.id;document.title=titles[cur];
+ const sw=v.id!==cur;if(sw)$$('video').forEach(o=>{if(!o.muted)mute(o)});views.forEach(x=>x.hidden=x!==v);cur=v.id;document.title=titles[cur]||v.dataset.t+', João Victor';
  if(first!==true&&!clique&&pos[id]!=null)scrollTo({top:pos[id],behavior:'instant'});else if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView()};
 history.scrollRestoration='manual';
 addEventListener('hashchange',go);go(true);
