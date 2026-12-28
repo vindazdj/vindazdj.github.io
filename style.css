@@ -447,7 +447,6 @@ html:has(#inicio:not([hidden])){overflow:hidden;overscroll-behavior:none}
 .bcs-j img{width:100%}@media(max-width:671px){.g3.bcs-j{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Portfólio: quem faço, trabalhos (cada um uma vez), serviços, prova, orçamento */
-.abre-t2{padding-block:calc(var(--sec)*.8)}
 .obras>*+*{margin-top:var(--gut)}.obras>h2{font-size:clamp(30px,7.2vw,124px);line-height:1;margin-left:-.04em}
 .cabo{display:grid;gap:var(--s4) var(--gut);align-items:end;scroll-margin-top:88px}.obras>.cabo{margin:var(--head) 0 var(--s7)}.obras>.fila+.cabo{margin-top:var(--sec)}
 .cabo h3{font-size:clamp(22px,2.8vw,44px)}.cabo h3 img{width:min(100%,420px)}.cabo p{font-size:18px;line-height:1.45;max-width:36em;text-wrap:pretty}
@@ -458,11 +457,31 @@ html:has(#inicio:not([hidden])){overflow:hidden;overscroll-behavior:none}
 .fila x-v[n=orfeu] video{object-position:50% 25.6%}
 @media(max-width:671px){.f-3,.f-4{grid-template-columns:1fr 1fr}.f-3>:first-child{grid-column:1/-1}.f-3 b,.f-4 b{font-size:18px}.f-3 a>span,.f-4 a>span{font-size:15px}}
 @media(min-width:672px){.cabo{grid-template-columns:1fr 1fr}.f-dl{grid-template-columns:minmax(0,2.222fr) minmax(0,1fr)}.f-ld{grid-template-columns:minmax(0,1fr) minmax(0,2.222fr)}.f-3{grid-template-columns:repeat(3,minmax(0,1fr))}.f-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* serviços: lista de texto, a imagem já apareceu em Trabalhos */
-.sv-l{list-style:none;margin-bottom:0;padding:0}.sv-l li{display:grid;gap:var(--s3) var(--gut);padding:var(--s6) 0;border-top:1px solid color-mix(in srgb,var(--fundo) 45%,transparent)}
-.sv-l b{font:400 clamp(18px,1.8vw,26px)/1.25 var(--tec);letter-spacing:-.03em}.sv-l p{font-size:18px;line-height:1.45;max-width:34em;text-wrap:pretty}.sv-l span{font-size:15px;line-height:1.5;color:var(--k)}.sv-l a{font-size:15px;width:fit-content;padding:var(--s2) 0}
-@media(min-width:672px){.sv-l li{grid-template-columns:1fr 1fr}}
-@media(min-width:1056px){.sv-l li{grid-template-columns:4fr 4fr 2.5fr;column-gap:var(--s9)}.sv-l a{grid-column:2}.sv-l span{grid-row:1/3;grid-column:3}}
+/* serviços: um mockup por serviço, montado em CSS com peças reais */
+.sv-g{list-style:none;margin-bottom:0;padding:0;display:grid;gap:var(--s7) var(--gut)}.sv-g a{display:block;text-decoration:none}
+.sv-g li>a>b{display:block;margin-top:var(--s4);font:400 clamp(17px,1.4vw,21px)/1.25 var(--tec);letter-spacing:-.03em;text-wrap:balance}.sv-g li>a>p{margin-top:var(--s2);font-size:16px;line-height:1.45}
+.sv-g a:hover>b{text-decoration:underline;text-underline-offset:.2em}
+@media(min-width:672px){.sv-g{grid-template-columns:1fr 1fr}}@media(min-width:1056px){.sv-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mk{position:relative;aspect-ratio:1;overflow:hidden;container-type:inline-size;background:var(--fundo);color:#fff}.mk x-v button{display:none}.mk img{width:100%}
+.fone{position:absolute;left:50%;top:9cqw;width:52cqw;translate:-50% 0;padding:1.5cqw;border-radius:8cqw;background:#0b0d10;box-shadow:0 0 0 .4cqw #59636b,0 6cqw 12cqw #0008}
+.tela{position:relative;aspect-ratio:9/19;border-radius:6.6cqw;overflow:hidden;background:#fff;color:#111}
+.tela::before{content:"";position:absolute;z-index:2;left:50%;top:1.6cqw;width:14cqw;height:3.6cqw;translate:-50% 0;border-radius:9cqw;background:#0b0d10}
+.mk-feed{background:linear-gradient(160deg,#f4e4d1,#c99b74)}
+.ig-t{display:flex;align-items:center;gap:3cqw;padding:9cqw 3cqw 0}.ig-t i{flex:none;width:12cqw;height:12cqw;border-radius:50%;overflow:hidden;background:#f4e4d1;box-shadow:0 0 0 .5cqw #fff,0 0 0 1cqw #b48560}.ig-t i img{height:100%;object-fit:cover}.ig-t p{font-size:2.7cqw;line-height:1.35}.ig-t b{display:block;font-size:3.3cqw}
+.ig-b{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;padding:3cqw}.ig-b u{padding:1.3cqw;border-radius:1.4cqw;background:#e9ebee;text-align:center;text-decoration:none;font-size:2.6cqw;font-weight:600}
+.ig-g{display:grid;grid-template-columns:repeat(3,1fr);gap:.4cqw}.ig-g img{aspect-ratio:4/5;object-fit:cover}
+.mk-edit{background:#14181c}.ed{position:absolute;inset:7cqw;display:grid;grid-template-rows:1fr auto;gap:3cqw}.ed-p{display:grid;place-items:center;background:#07090b;border-radius:1.5cqw;overflow:hidden}.ed-p x-v{width:31cqw}
+.ed-t{position:relative;display:grid;gap:1cqw}.ed-t p{display:flex;gap:.6cqw;height:9cqw;border-radius:1cqw;overflow:hidden}.ed-t p img{flex:1 1 0;width:0;height:100%;object-fit:cover}.ed-t img:nth-child(2){flex-grow:1.7}.ed-t img:nth-child(4){flex-grow:.7}
+.ed-t .s{height:4cqw;margin:0 22cqw 0 12cqw;background:#5d7482}.ed-t .w{height:6cqw;background:#1d4a3c;}.ed-t .w::before{content:"";flex:1;background:repeating-linear-gradient(90deg,#6fd3a8 0 .4cqw,#0000 .4cqw 1cqw);-webkit-mask:repeating-radial-gradient(ellipse 5cqw 3cqw at 50% 50%,#000 0 60%,#0004 100%) 0 0/9cqw 100%;mask:radial-gradient(ellipse 50% 50%,#000 70%,#0000 72%) 0 0/7cqw 100%}
+.ed-t i{position:absolute;top:-1.5cqw;bottom:0;left:0;width:.5cqw;background:var(--acento);animation:agulha 12s linear infinite}@keyframes agulha{to{left:100%}}
+.mk-id{background:#1d6b63}.pap{position:absolute;box-shadow:0 2cqw 5cqw #0006}.lg{left:7cqw;top:9cqw;width:58cqw;padding:5cqw;background:#ebdaae url(img/case/bcs-papel.webp) center/cover;rotate:-4deg}.ps{right:7cqw;top:28cqw;width:43cqw;rotate:5deg}.cr{left:13cqw;bottom:7cqw;width:27cqw;padding:7cqw 3cqw 3cqw;border-radius:2cqw;background:#e8b020;color:#0a0a0a;text-align:center;rotate:-7deg}.cr::before{content:"";position:absolute;left:50%;top:2.4cqw;width:8cqw;height:1.8cqw;translate:-50% 0;border-radius:2cqw;background:#1d6b63}.cr b{display:block;margin-top:2cqw;font-size:3.6cqw}
+.mk-totem{background:linear-gradient(#2b343b 0 86%,#12171b 86%)}.totem{position:absolute;left:50%;top:7cqw;width:62cqw;translate:-50% 0;padding:2.4cqw 2.4cqw 6cqw;border-radius:1.6cqw;background:#090b0d;box-shadow:0 0 0 .4cqw #66737c,0 0 22cqw #f2a90040}
+.mk-led{background:radial-gradient(80% 50% at 50% 40%,#3a1420,#07090b)}.led{position:absolute;inset:16cqw 5cqw auto;border:.8cqw solid #1b2126;-webkit-box-reflect:below 5cqw linear-gradient(#0000 45%,#0007)}
+.cab{position:absolute;left:50%;top:62cqw;width:34cqw;height:14cqw;translate:-50% 0;background:#050607;border-top:.6cqw solid #6b7780}.cab::before{content:"";position:absolute;left:4cqw;right:4cqw;top:-3cqw;height:2.6cqw;background:linear-gradient(90deg,#1b2126 36%,#0000 36% 38%,#2a3238 38% 62%,#0000 62% 64%,#1b2126 64%)}
+.mk-mus{background:linear-gradient(160deg,#617e9a,#1a232b)}.mk-mus .tela{background:#0a0a0a;color:#fff}.mk-mus .tela x-v{position:absolute;inset:0;height:100%;aspect-ratio:auto!important}
+.mk-mus .fone{top:-18cqw}.pl{position:absolute;inset:auto 0 0;padding:14cqw 4cqw 6cqw;background:linear-gradient(#0000,#000d 45%)}.pl b,.pl span{display:block}.pl b{font-size:4.4cqw}.pl span{font-size:3cqw;opacity:.8}.pl i{display:block;height:.6cqw;margin:3cqw 0;border-radius:1cqw;background:linear-gradient(90deg,#fff 38%,#fff5 38%)}.pl p{display:flex;justify-content:space-evenly}.pl svg{width:6cqw;fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+@media(prefers-reduced-motion:reduce){.ed-t i{animation:none;left:40%}}
+.volta{display:block;width:fit-content;font-size:15px}.caso .sub-c>.volta+h1{margin-top:var(--s5)}
 /* página de cada trabalho */
 .caso .sub-c>h1{font-size:clamp(32px,7.2vw,124px);line-height:1}.caso .sub-c{padding-top:var(--head)}
 .caso .g-int{grid-template-columns:minmax(0,.5625fr) minmax(0,1fr)}
@@ -470,7 +489,6 @@ html:has(#inicio:not([hidden])){overflow:hidden;overscroll-behavior:none}
 .px span{color:var(--k)}.px b{display:block;margin:var(--s3) 0 var(--s4);font-size:clamp(26px,4.4vw,72px)}.px p{font-size:18px;max-width:30em}.px:hover b{color:var(--acento)}
 @media(min-width:672px){.px{grid-template-columns:5fr 7fr}}
 #dj .disks{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:671px){.t4{gap:var(--s3)}.t4 div{gap:var(--s3)}.t4{font-size:clamp(8.5px,2.5vw,11px)}}
 .dois{aspect-ratio:4/5;display:grid;grid-template-rows:1fr 1fr}.fila .dois img{height:100%;aspect-ratio:auto;min-height:0}
 .caso .case>.sw{margin-top:var(--gut)}
 @media(min-width:672px){#dj .kits .placa{min-height:calc(2.7em + var(--s2)*2)}}
