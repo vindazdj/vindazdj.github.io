@@ -444,3 +444,4 @@ html:has(#inicio:not([hidden])){overflow:hidden;overscroll-behavior:none}
 /* Sábados em destaque: os três flyers da noite mais recente lado a lado */
 .sab-d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}@media(max-width:671px){.sab-d{gap:var(--s2)}}
 @media(min-width:672px){.sab-n{display:grid;gap:var(--gut)}.wall{gap:var(--gut)}.wall div{gap:var(--gut)}}.sab-n img{width:100%}
+.bcs-j img{width:100%}@media(max-width:671px){.g3.bcs-j{grid-template-columns:repeat(2,minmax(0,1fr))}}
