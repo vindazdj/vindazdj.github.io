@@ -176,7 +176,7 @@ details{margin-top:var(--s6);max-width:40em}summary{cursor:pointer;font:700 14px
  .idx-p{display:none}.tr .btn{grid-column:1/-1}.g4>x-v{grid-column:1/-1}
  .g3 .cap,.g22 .cap,.duo .cap{font-size:12px}
 }
-#portfolio .case,#contato{scroll-margin-top:-24px}
+#portfolio .case{scroll-margin-top:-24px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.lente{animation:none!important}}
 @media print{.bar,.foot-l,x-v button,.acts,.grao{display:none}}
 .sw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.sw li{aspect-ratio:1;padding:var(--s3);display:flex;flex-direction:column;justify-content:flex-end;font:400 12px/1.4 var(--mono)}.sw b{font:800 14px Archivo,sans-serif}.how h4{margin:var(--s5) 0 0;font:700 14px var(--mono)}
@@ -413,8 +413,9 @@ x-v .mv{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;objec
 
 /* abertura: dois lados, um para cada público */
 .so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#design,#dj{scroll-margin-top:0}
-.lados{display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 56px);min-height:560px;background:var(--fundo);color:var(--branco)}
+/* a abertura é um menu: não rola, só segue quando a pessoa escolhe um lado */
+html:has(#inicio:not([hidden])){overflow:hidden;overscroll-behavior:none}
+.lados{display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 56px);background:var(--fundo);color:var(--branco)}
 .lados>a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:var(--pad);color:inherit;text-decoration:none}
 .lados>a+a{border-left:1px solid color-mix(in srgb,var(--meio) 60%,transparent)}
 .lados>a::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,var(--fundo) 12%,color-mix(in srgb,var(--fundo) 70%,#0000) 38%,#0000 70%)}

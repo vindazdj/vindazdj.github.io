@@ -98,12 +98,12 @@ fo.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData
 // Páginas por hash
 const views=$$('.view');let cur='inicio',clique=false;const pos={};
 // Ao voltar de um trabalho, a página abre onde a pessoa estava
-addEventListener('click',e=>{if(e.target.closest?.('a[href^="#"]')){pos[cur]=scrollY;clique=true;setTimeout(()=>clique=false,300)}},true);
+addEventListener('click',e=>{if(e.target.closest?.('a[href^="#"]')){pos[location.hash.slice(1)||'inicio']=scrollY;clique=true;setTimeout(()=>clique=false,300)}},true);
 
-const titles={inicio:'VINDAZ | João Victor',curriculo:'Currículo, João Victor',promos:'Promos, VINDAZ',portfolio:'Trabalhos, João Victor','press-kit':'Press kit, VINDAZ',intersect:'Intersect, selo de VINDAZ e Johnny B'};
+const titles={inicio:'VINDAZ | João Victor',curriculo:'Currículo, João Victor',promos:'Promos, VINDAZ',design:'Portfólio, João Victor',dj:'VINDAZ, DJ e produtor',contato:'Contato, VINDAZ','press-kit':'Press kit, VINDAZ',intersect:'Intersect, selo de VINDAZ e Johnny B'};
 const go=first=>{const id=location.hash.slice(1)||'inicio',el=document.getElementById(id)||$('#inicio'),v=el.closest('.view')||$('#inicio');
  const sw=v.id!==cur;if(sw)$$('video').forEach(o=>{if(!o.muted)mute(o)});views.forEach(x=>x.hidden=x!==v);cur=v.id;document.title=titles[cur];
- if(sw&&!clique&&pos[v.id]!=null)scrollTo({top:pos[v.id],behavior:'instant'});else if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView()};
+ if(first!==true&&!clique&&pos[id]!=null)scrollTo({top:pos[id],behavior:'instant'});else if(el===v){if(sw||first!==true)scrollTo(0,0)}else el.scrollIntoView()};
 history.scrollRestoration='manual';
 addEventListener('hashchange',go);go(true);
 }
