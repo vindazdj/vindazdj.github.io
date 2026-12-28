@@ -320,8 +320,8 @@ details{margin-top:var(--s6);max-width:40em}summary{cursor:pointer;font:700 14px
 .topo a{padding:var(--s4) 0;text-decoration:none;white-space:nowrap}.topo a:hover,.topo [aria-current]{color:var(--acento)}.topo div{display:flex;gap:var(--s5)}
 #hub .abre{height:calc(100svh - 56px)}
 #dj>.tabs{position:static;border-top:1px solid color-mix(in srgb,var(--meio) 40%,transparent)}
-#destaques>*+*,#oficio>*+*{margin-top:var(--head)}#destaques h2,#oficio h2,.intro h1{font-size:clamp(30px,7.2vw,124px);line-height:1;margin-left:-.04em}
-.intro h1+p{margin-top:var(--head)}
+#destaques>*+*,#oficio>*+*{margin-top:var(--head)}#portfolio .intro h2{font-size:clamp(30px,7.2vw,124px);line-height:1;margin-left:-.04em}
+#portfolio .intro h2+p{margin-top:var(--head)}
 .dest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--gut)}.dest .gr{grid-column:1/-1}
 .dest a{text-decoration:none}.dest img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .dest b{display:block;margin-top:var(--s3);font-size:18px;line-height:1.25}.dest .gr b{font-size:clamp(20px,2.2vw,32px)}.dest a>span{display:block;margin-top:var(--s1);font:400 14px/1.4 var(--mono);color:var(--k)}
@@ -435,3 +435,9 @@ html:has(#inicio:not([hidden])){overflow:hidden;overscroll-behavior:none}
 .leg{display:grid;gap:var(--s2) var(--gut)}.how .leg h4{margin:0;font:800 20px/1.3 Archivo,sans-serif}.leg p{font-size:18px;line-height:1.45;max-width:36em;text-wrap:pretty}
 .how>.leg+*{margin-top:var(--s4)}.how>.leg~*+*{margin-top:calc(var(--gut) - var(--s4))}
 @media(min-width:672px){.leg{grid-template-columns:4fr 8fr}}
+/* hero do Portfólio: a pintura fica na cor original; sombra só embaixo, para ler o título */
+#design>.capa .bg{filter:none}#design>.capa h1{mix-blend-mode:normal;font-size:clamp(40px,11.4vw,210px)}
+#design>.capa .hud{background:linear-gradient(0deg,var(--fundo) 6%,color-mix(in srgb,var(--fundo) 78%,#0000) 34%,#0000 68%)}#design>.capa .hud>*{display:none}
+#design>.capa .btn{background:var(--acento);border-color:var(--acento);color:var(--fundo)}#design>.capa .btn.line{background:color-mix(in srgb,var(--fundo) 72%,#0000);border-color:var(--branco);color:var(--branco)}#design>.capa .btn:hover{background:var(--branco);border-color:var(--branco);color:var(--fundo)}
+.na-tela{position:relative;width:fit-content;margin-top:var(--s5);color:var(--branco);font-size:15px}
+@media(min-width:1056px){.na-tela{position:absolute;right:var(--pad);bottom:var(--s9)}}
